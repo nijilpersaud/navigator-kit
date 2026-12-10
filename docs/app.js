@@ -450,7 +450,7 @@
   }
 
   /* --------------------------------------------------------------- boot */
-  fetch("data.json").then((r) => r.json()).then((d) => {
+  fetch("data.json?v=2").then((r) => r.json()).then((d) => {
     DATA = d;
     typeahead($("#jobSearch"), $("#jobSuggest"), (o) => { if (!pathJobs.includes(o.soc)) pathJobs.push(o.soc); renderPaths(); });
     $("#dirSearch").addEventListener("input", renderDirectory);
