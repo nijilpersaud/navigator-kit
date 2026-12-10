@@ -24,7 +24,7 @@
       understoodH: "What we understood", edit: "Start over",
       qNeeds: "What do you need help with?", qCounty: "Where do you live?", other: "Somewhere else",
       needs: { training: "A job or training", childcare: "Child care", transportation: "Getting around", housing: "Rent or housing", utilities: "Power or water bill", small_business: "Starting a business" },
-      ageLbl: "Age", qAge: "Your age", qHH: "People in your home, counting you", qIncome: "Household income per year, before taxes",
+      hhLbl: "People", ageLbl: "Age", qAge: "Your age", qHH: "People in your home, counting you", qIncome: "Household income per year, before taxes",
       incomes: ["Under $15,000", "$15,000 to $25,000", "$25,000 to $40,000", "$40,000 to $60,000", "Over $60,000"], noSay: "I'd rather not say",
       qKids: "Do children live with you?", yes: "Yes", no: "No", qJobs: "Jobs you've had", noJobs: "None yet", next: "Next", skipQ: "Skip",
       still: (n, d) => `${n} of ${d} programs could still fit you`,
@@ -59,7 +59,7 @@
       understoodH: "Lo que entendimos", edit: "Empezar de nuevo",
       qNeeds: "¿Con qué necesita ayuda?", qCounty: "¿Dónde vive?", other: "En otro lugar",
       needs: { training: "Empleo o capacitación", childcare: "Cuidado infantil", transportation: "Transporte", housing: "Renta o vivienda", utilities: "Factura de luz o agua", small_business: "Empezar un negocio" },
-      ageLbl: "Edad", qAge: "Su edad", qHH: "Personas en su hogar, contándose", qIncome: "Ingreso del hogar al año, antes de impuestos",
+      hhLbl: "Personas", ageLbl: "Edad", qAge: "Su edad", qHH: "Personas en su hogar, contándose", qIncome: "Ingreso del hogar al año, antes de impuestos",
       incomes: ["Menos de $15,000", "De $15,000 a $25,000", "De $25,000 a $40,000", "De $40,000 a $60,000", "Más de $60,000"], noSay: "Prefiero no decir",
       qKids: "¿Viven niños con usted?", yes: "Sí", no: "No", qJobs: "Trabajos que ha tenido", noJobs: "Ninguno aún", next: "Siguiente", skipQ: "Omitir",
       still: (n, d) => `${n} de ${d} programas todavía podrían servirle`,
@@ -250,7 +250,7 @@
   }
   function stepper(q, start, min, max, done) {
     const box = $("#flowQs"); let v = start;
-    box.innerHTML = `<p class="h">${esc(q)}</p><div class="group"><div class="row"><span class="row-main">${esc(q)}</span><span class="stepval" id="sv">${v}</span><span class="stepper"><button aria-label="−" id="dn">−</button><button aria-label="+" id="up">+</button></span></div></div>
+    box.innerHTML = `<p class="h">${esc(q)}</p><div class="group"><div class="row"><span class="row-main">${esc(t("hhLbl"))}</span><span class="stepval" id="sv">${v}</span><span class="stepper"><button aria-label="−" id="dn">−</button><button aria-label="+" id="up">+</button></span></div></div>
       <button class="filled" id="qnext">${t("next")}</button><button class="plainbtn" id="qskip">${t("skipQ")}</button>`;
     const draw = () => { $("#sv").textContent = v; };
     $("#dn").addEventListener("click", () => { v = Math.max(min, v - 1); draw(); });
@@ -320,6 +320,7 @@
     const m = NavRules.match(DATA.directory, P, DATA.fpl, TODAY, 0);
     const pw = (P.past_occupations || []).length ? NavRules.pathways(P, DATA.occupations, DATA.directory, DATA.fpl, TODAY, 3) : null;
     result = { m, pw };
+    if (!pathJobs.length && (P.past_occupations || []).length) pathJobs.push(...P.past_occupations);
     sheetItems = [];
     const steps = planSteps();
     let html = `<div class="steps-card"><h2>${t("planH")}</h2><p class="sub">${t("planSub")}</p>${steps.map((r, i) => `<div class="step"><span class="n">${i + 1}</span><div><b>${esc(r.name)}</b><span>${esc(r.intake_steps)}. <a href="tel:${esc(r.contact_phone)}">${esc(r.contact_phone)}</a></span></div></div>`).join("")}${steps.length < 3 ? `<div class="step"><span class="n">${steps.length + 1}</span><div><b>211</b><span>${esc(t("call211"))}</span></div></div>` : ""}
@@ -458,7 +459,7 @@
   }
 
   /* --------------------------------------------------------------- boot */
-  fetch("data.json?v=4").then((r) => r.json()).then((d) => {
+  fetch("data.json?v=5").then((r) => r.json()).then((d) => {
     DATA = d;
     typeahead($("#jobSearch"), $("#jobSuggest"), (o) => { if (!pathJobs.includes(o.soc)) pathJobs.push(o.soc); renderPaths(); });
     $("#dirSearch").addEventListener("input", renderDirectory);
