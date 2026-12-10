@@ -1,0 +1,5 @@
+{
+  "source": "HHS 2026 Poverty Guidelines, 48 contiguous states and DC (Federal Register, Jan 15 2026). Update every January.",
+  "by_household_size": {"1": 15960, "2": 21640, "3": 27320, "4": 33000, "5": 38680, "6": 44360, "7": 50040, "8": 55720},
+  "each_additional_person": 5680
+}

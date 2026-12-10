@@ -1,0 +1,10 @@
+{
+  "county": "Riverbend",
+  "age": 27,
+  "household_size": 3,
+  "annual_income": 32000,
+  "needs": ["training", "childcare", "transportation"],
+  "flags": ["has_children"],
+  "flags_complete": true,
+  "language": "en"
+}

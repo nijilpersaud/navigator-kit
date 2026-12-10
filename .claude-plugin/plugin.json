@@ -1,0 +1,8 @@
+{
+  "name": "navigator-kit",
+  "version": "0.1.0",
+  "description": "Turn any community resource directory into a trustworthy AI navigator: plain-language intake, rule-based matching with receipts, human hand-off, and a map of what the network is missing.",
+  "author": { "name": "Nijil Persaud, Novexa Technologies", "url": "https://gonovexa.com" },
+  "license": "MIT",
+  "keywords": ["civic-tech", "social-services", "referrals", "workforce", "skills"]
+}
