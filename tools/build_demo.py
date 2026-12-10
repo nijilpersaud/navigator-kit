@@ -24,6 +24,17 @@ data = {
     "occupations": occ,
     "fpl": json.load(open(os.path.join(ROOT, "data", "fpl_2026.json"))),
 }
+# Spanish text for the demo (program names, descriptions, steps, job titles, skills).
+es_path = os.path.join(ROOT, "data", "charlotte-demo", "es.json")
+if os.path.exists(es_path):
+    es = json.load(open(es_path, encoding="utf-8"))
+    for r in data["directory"]:
+        for k, v in es["programs"].get(r["id"], {}).items():
+            r[k + "_es"] = v
+    for o in occ:
+        o["title_es"] = es["occupations"].get(o["soc"], o["title"])
+        o["typical_entry_es"] = es["entry"].get(o["typical_entry"], o["typical_entry"])
+    data["skills_es"] = es["skills"]
 with open(os.path.join(ROOT, "docs", "data.json"), "w", encoding="utf-8") as f:
     json.dump(data, f, ensure_ascii=False, indent=1)
 print("wrote docs/data.json:", len(data["directory"]), "programs,", len(occ), "occupations")

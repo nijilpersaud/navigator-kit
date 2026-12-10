@@ -1,0 +1,279 @@
+{
+ "programs": {
+  "R001": {
+   "name": "Centro de empleo NCWorks – Charlotte",
+   "description": "Ayuda para buscar empleo, orientación profesional y referidos a capacitación pagada",
+   "intake_steps": "Visite 8601 McAlpine Park Dr, Suite 110, o regístrese en NCWorks.gov",
+   "cost": "Gratis"
+  },
+  "R002": {
+   "name": "Centro de empleo NCWorks – Condado de Gaston",
+   "description": "Ayuda para buscar empleo, orientación profesional y referidos a capacitación pagada",
+   "intake_steps": "Visite 300 S Firestone St, Suite 100A, Gastonia, o regístrese en NCWorks.gov",
+   "cost": "Gratis"
+  },
+  "R003": {
+   "name": "Centro de empleo NCWorks – Condado de Union",
+   "description": "Ayuda para buscar empleo, orientación profesional y referidos a capacitación pagada",
+   "intake_steps": "Visite 1125 Skyway Dr, Monroe, o regístrese en NCWorks.gov",
+   "cost": "Gratis"
+  },
+  "R004": {
+   "name": "Centro de empleo NCWorks – Condado de Cabarrus",
+   "description": "Ayuda para buscar empleo, orientación profesional y referidos a capacitación pagada",
+   "intake_steps": "Visite 845 Church St N, Suite 201, Concord, o regístrese en NCWorks.gov",
+   "cost": "Gratis"
+  },
+  "R005": {
+   "name": "Auxiliar de enfermería I (CNA)",
+   "description": "Curso corto de auxiliar de enfermería; aprobado para becas Workforce Pell",
+   "intake_steps": "Pregunte en Educación Continua por Workforce Pell y las becas Workforce Scholarships",
+   "cost": "Matrícula; becas pueden cubrirla"
+  },
+  "R006": {
+   "name": "Capacitación para conductor de camión (CDL)",
+   "description": "Capacitación CDL elegible para una beca Workforce Scholarship de hasta $750",
+   "intake_steps": "Solicite la beca Workforce Scholarship al inscribirse",
+   "cost": "Matrícula; beca de hasta $750"
+  },
+  "R007": {
+   "name": "Auxiliar de enfermería I y II",
+   "description": "Cursos de auxiliar de enfermería; una beca estatal de capacitación corta puede cubrir el costo",
+   "intake_steps": "Apruebe la prueba de lectura gratuita y luego inscríbase en Educación Continua",
+   "cost": "Matrícula; beca estatal puede cubrirla"
+  },
+  "R008": {
+   "name": "Capacitación para conductor de camión (CDL)",
+   "description": "Curso CDL; una beca estatal de capacitación corta puede cubrir el costo",
+   "intake_steps": "Llame a la línea de ayuda de Educación Continua para inscribirse",
+   "cost": "Matrícula; beca estatal puede cubrirla"
+  },
+  "R009": {
+   "name": "Capacitación en soporte técnico (IT)",
+   "description": "Capacitación gratuita en soporte técnico con apoyo de un orientador de carrera",
+   "intake_steps": "Solicite en línea y asista a una sesión informativa en el Opportunity Campus",
+   "cost": "Gratis"
+  },
+  "R010": {
+   "name": "Capacitación en electricidad",
+   "description": "Capacitación gratuita en electricidad con ayuda para encontrar empleo",
+   "intake_steps": "Solicite en línea y asista a una sesión informativa",
+   "cost": "Gratis"
+  },
+  "R011": {
+   "name": "Capacitación corta con la beca Alex Kahle",
+   "description": "Beca para residentes del condado de Union en capacitación corta: CNA, asistente médico, CDL, soldadura y más",
+   "intake_steps": "Solicite una sola vez en spcc.awardspring.com",
+   "cost": "Matrícula; beca disponible"
+  },
+  "R012": {
+   "name": "Beca de Educación Continua",
+   "description": "Becas para capacitación corta ligada a una meta de empleo",
+   "intake_steps": "Solicite una beca de Educación Continua",
+   "cost": "Matrícula; beca disponible"
+  },
+  "R013": {
+   "name": "Subsidio de cuidado infantil",
+   "description": "Ayuda para pagar el cuidado infantil mientras trabaja o estudia. El límite estatal es 200% del nivel de pobreza para niños de 0 a 5 años (133% de 6 a 12 años); Mecklenburg también ayuda por encima del límite estatal",
+   "intake_steps": "Llame para verificar si califica y solicitar",
+   "cost": "Cuota de los padres de aprox. 10% del ingreso"
+  },
+  "R014": {
+   "name": "Subsidio de cuidado infantil",
+   "description": "Ayuda para pagar el cuidado infantil mientras trabaja o estudia. El límite estatal es 200% del nivel de pobreza para niños de 0 a 5 años (133% de 6 a 12 años)",
+   "intake_steps": "Solicite en el DSS del condado de Gaston",
+   "cost": "Cuota de los padres de aprox. 10% del ingreso"
+  },
+  "R015": {
+   "name": "Subsidio de cuidado infantil",
+   "description": "Ayuda para pagar el cuidado infantil mientras trabaja o estudia. El límite estatal es 200% del nivel de pobreza para niños de 0 a 5 años (133% de 6 a 12 años)",
+   "intake_steps": "Solicite en el DSS del condado de Union",
+   "cost": "Cuota de los padres de aprox. 10% del ingreso"
+  },
+  "R016": {
+   "name": "Ayuda para guardería",
+   "description": "Ayuda para pagar el cuidado infantil mientras trabaja o estudia. El límite estatal es 200% del nivel de pobreza para niños de 0 a 5 años (133% de 6 a 12 años)",
+   "intake_steps": "Solicite en Servicios Humanos del condado de Cabarrus",
+   "cost": "Cuota de los padres de aprox. 10% del ingreso"
+  },
+  "R017": {
+   "name": "Transit ID de CATS (tarifa reducida)",
+   "description": "Tarifa reducida en autobús y tren ligero para personas de 62 años o más, personas con discapacidad, estudiantes y niños",
+   "intake_steps": "Obtenga un Transit ID y muéstrelo al subir",
+   "cost": "Tarifa reducida"
+  },
+  "R018": {
+   "name": "Tarifa reducida de Rider Transit",
+   "description": "Media tarifa para personas con discapacidad, estudiantes, personas de 65 años o más y veteranos",
+   "intake_steps": "Solicite la tarjeta de tarifa reducida en 45 Transit Ct NW, Concord",
+   "cost": "Tarifa reducida"
+  },
+  "R019": {
+   "name": "Transporte del condado de Union",
+   "description": "Viajes programados para residentes de 16 años o más; $2 por trayecto dentro del condado",
+   "intake_steps": "Regístrese y reserve con al menos 48 horas de anticipación",
+   "cost": "$2 por trayecto"
+  },
+  "R020": {
+   "name": "GoGastonia",
+   "description": "Viajes a pedido dentro de los límites de la ciudad de Gastonia",
+   "intake_steps": "Reserve un viaje en la aplicación",
+   "cost": "$2 por trayecto"
+  },
+  "R021": {
+   "name": "Ayuda con renta y servicios",
+   "description": "Ayuda de emergencia con la renta y los servicios, pagada al arrendador o a la compañía; para residentes de 60 días o más",
+   "intake_steps": "Llame o visite 500-A Spratt St, Charlotte",
+   "cost": "Gratis"
+  },
+  "R022": {
+   "name": "Ayuda con renta y servicios",
+   "description": "Ayuda con renta, servicios y comida en el área de Gastonia",
+   "intake_steps": "Visite 805 W Airline Ave, Gastonia",
+   "cost": "Gratis"
+  },
+  "R023": {
+   "name": "Ayuda de emergencia con renta y servicios",
+   "description": "Ayuda limitada, una sola vez, para renta o servicios después de un aviso de corte o de desalojo",
+   "intake_steps": "Traiga el aviso de pago atrasado y comprobante de ingresos",
+   "cost": "Gratis"
+  },
+  "R024": {
+   "name": "Asistencia de emergencia",
+   "description": "Ayuda con renta, hipoteca, servicios y comida después de una dificultad inesperada",
+   "intake_steps": "Llame para empezar una solicitud",
+   "cost": "Gratis"
+  },
+  "R025": {
+   "name": "Asistencia 200% y de emergencia",
+   "description": "Ayuda a corto plazo, una sola vez, para familias con ingresos de hasta 200% del nivel de pobreza",
+   "intake_steps": "Comuníquese con la Unidad de Evaluación de Crisis, 2330 Concord Ave, Monroe",
+   "cost": "Gratis"
+  },
+  "R026": {
+   "name": "Asistencia financiera",
+   "description": "Ayuda con renta atrasada y facturas atrasadas de luz, agua o gas",
+   "intake_steps": "Traiga identificación con foto, comprobante de ingresos y domicilio, y el aviso de pago atrasado",
+   "cost": "Gratis"
+  },
+  "R027": {
+   "name": "Programa de Intervención en Crisis (energía)",
+   "description": "Ayuda con la factura de calefacción o aire acondicionado en una crisis, hasta 150% del nivel de pobreza. Todo el año hasta que se acaben los fondos",
+   "intake_steps": "Solicite por teléfono o en línea en ePASS",
+   "cost": "Gratis"
+  },
+  "R028": {
+   "name": "Asistencia de Energía para Bajos Ingresos (LIEAP)",
+   "description": "Un pago único para la factura de calefacción, hasta 130% del nivel de pobreza. Adultos mayores y personas con discapacidad solicitan primero; los demás desde enero",
+   "intake_steps": "Solicite por teléfono o en línea en ePASS",
+   "cost": "Gratis"
+  },
+  "R029": {
+   "name": "Programa de Intervención en Crisis (energía)",
+   "description": "Ayuda con la factura de calefacción o aire acondicionado en una crisis, hasta 150% del nivel de pobreza. Todo el año hasta que se acaben los fondos",
+   "intake_steps": "Solicite en el DSS del condado de Gaston o en ePASS",
+   "cost": "Gratis"
+  },
+  "R030": {
+   "name": "Programa de Intervención en Crisis (energía)",
+   "description": "Ayuda con la factura de calefacción o aire acondicionado en una crisis, hasta 150% del nivel de pobreza. Todo el año hasta que se acaben los fondos",
+   "intake_steps": "Envíe un correo a crisis@unioncountync.gov o lleve la solicitud a 2330 Concord Ave",
+   "cost": "Gratis"
+  },
+  "R031": {
+   "name": "Programa de Intervención en Crisis (energía)",
+   "description": "Ayuda con la factura de calefacción o aire acondicionado en una crisis, hasta 150% del nivel de pobreza. Todo el año hasta que se acaben los fondos",
+   "intake_steps": "Solicite en Servicios Humanos del condado de Cabarrus o en ePASS",
+   "cost": "Gratis"
+  },
+  "R032": {
+   "name": "Centro para Pequeñas Empresas",
+   "description": "Asesoría individual gratuita para negocios y seminarios gratuitos",
+   "intake_steps": "Pida una sesión de asesoría en línea",
+   "cost": "Gratis"
+  },
+  "R033": {
+   "name": "Centro para Pequeñas Empresas",
+   "description": "Asesoría individual gratuita para negocios y seminarios gratuitos",
+   "intake_steps": "Pida asesoría en línea o llame",
+   "cost": "Gratis"
+  },
+  "R034": {
+   "name": "Centro para Pequeñas Empresas",
+   "description": "Asesoría individual gratuita para negocios y seminarios gratuitos",
+   "intake_steps": "Pida una cita de asesoría en línea",
+   "cost": "Gratis"
+  },
+  "R035": {
+   "name": "Centro para Pequeñas Empresas",
+   "description": "Asesoría individual gratuita para negocios y seminarios gratuitos",
+   "intake_steps": "Regístrese como cliente en línea; asesoría con cita",
+   "cost": "Gratis"
+  }
+ },
+ "occupations": {
+  "43-4051.00": "Representantes de servicio al cliente",
+  "41-2031.00": "Vendedores de tienda",
+  "35-2014.00": "Cocineros de restaurante",
+  "53-7062.00": "Trabajadores de almacén y carga",
+  "31-1131.00": "Auxiliares de enfermería",
+  "29-2052.00": "Técnicos de farmacia",
+  "31-9092.00": "Asistentes médicos",
+  "15-1232.00": "Especialistas en soporte técnico",
+  "43-3031.00": "Auxiliares de contabilidad",
+  "53-3032.00": "Conductores de camión (CDL)",
+  "49-9071.00": "Mantenimiento y reparación",
+  "47-2111.00": "Electricistas",
+  "51-4121.00": "Soldadores",
+  "43-6014.00": "Secretarios y asistentes administrativos",
+  "13-1071.00": "Especialistas en recursos humanos"
+ },
+ "entry": {
+  "Apprenticeship": "Aprendizaje",
+  "Bachelor's degree": "Licenciatura",
+  "CDL training": "Capacitación CDL",
+  "Certificate": "Certificado",
+  "High school diploma": "Diploma de secundaria",
+  "No formal credential": "Sin credencial formal",
+  "Short certificate": "Certificado corto",
+  "Short training": "Capacitación corta",
+  "Some college": "Algunos estudios universitarios"
+ },
+ "skills": {
+  "Active Learning": "Aprendizaje activo",
+  "Active Listening": "Escucha activa",
+  "Complex Problem Solving": "Resolución de problemas complejos",
+  "Coordination": "Coordinación",
+  "Critical Thinking": "Pensamiento crítico",
+  "Equipment Maintenance": "Mantenimiento de equipos",
+  "Equipment Selection": "Selección de equipos",
+  "Installation": "Instalación",
+  "Instructing": "Enseñar a otros",
+  "Judgment and Decision Making": "Juicio y toma de decisiones",
+  "Learning Strategies": "Estrategias de aprendizaje",
+  "Management of Financial Resources": "Manejo de recursos financieros",
+  "Management of Material Resources": "Manejo de recursos materiales",
+  "Management of Personnel Resources": "Manejo de personal",
+  "Mathematics": "Matemáticas",
+  "Monitoring": "Supervisión",
+  "Negotiation": "Negociación",
+  "Operation and Control": "Operación y control",
+  "Operations Analysis": "Análisis de operaciones",
+  "Operations Monitoring": "Supervisión de operaciones",
+  "Persuasion": "Persuasión",
+  "Programming": "Programación",
+  "Quality Control Analysis": "Control de calidad",
+  "Reading Comprehension": "Comprensión de lectura",
+  "Repairing": "Reparación",
+  "Science": "Ciencias",
+  "Service Orientation": "Orientación al servicio",
+  "Social Perceptiveness": "Percepción social",
+  "Speaking": "Expresión oral",
+  "Systems Analysis": "Análisis de sistemas",
+  "Systems Evaluation": "Evaluación de sistemas",
+  "Technology Design": "Diseño de tecnología",
+  "Time Management": "Manejo del tiempo",
+  "Troubleshooting": "Diagnóstico de fallas",
+  "Writing": "Redacción"
+ }
+}

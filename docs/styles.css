@@ -123,7 +123,8 @@ dialog.sheet[open]{animation:up .32s cubic-bezier(.2,.9,.25,1)}
 .tile .v{font-size:34px;font-weight:700;letter-spacing:.01em;margin-top:6px;font-variant-numeric:tabular-nums}
 .tile .s{font-size:13px;color:var(--label3)}
 .gridcard{background:var(--cell);border-radius:var(--r-cell);padding:12px;overflow-x:auto}
-.heat{border-collapse:separate;border-spacing:5px;width:100%;font-size:15px}
+.heat{border-collapse:separate;border-spacing:5px;width:100%;font-size:15px;table-layout:fixed}
+.heat tbody th{width:28%}
 .heat th{font-weight:500;color:var(--label3);text-align:left;padding:2px 4px;font-size:13px;white-space:nowrap}
 .heat td{text-align:center;border-radius:9px;height:40px;font-weight:600;font-variant-numeric:tabular-nums}
 .c0{background:rgba(255,59,48,.12);color:var(--red)}
@@ -155,3 +156,4 @@ a[href^="tel:"]{white-space:nowrap}
 
 #sheetBody:focus{outline:none}
 .sheet-close:focus:not(:focus-visible){outline:none}
+.heat tbody th{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}

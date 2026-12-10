@@ -40,7 +40,7 @@
       match: (x) => `${Math.round(x * 100)}% skills match`, stepUp: "Pays more", wage: { lower: "Entry pay", middle: "Middle pay", higher: "Higher pay" },
       you: "You", mapEmptyH: "Start with one job", mapEmptyP: "Add a job you've had above.", lgHot: "Pays more, training nearby", lgTrain: "Training nearby", lgNone: "No training listed",
       tiles: ["Programs", "Places with no help", "Only one provider", "In Spanish", "To re-check"],
-      heatH: "Open programs by county", gapsH: "Where people are turned away", checkH: "Listings to verify",
+      heatH: "Open programs by county", gapsH: "Where people are turned away", checkH: "Listings to verify", gapsNone: "Every type of help is offered in all four counties.", checkNone: (n) => `All ${n} listings were checked in the last six months.`, singleH: "Where there's only one option", singleSub: "If this provider fills up or closes, people here have nowhere else to go.", more: (n) => `and ${n} more`,
       checked: (d) => `Last checked ${d}`, count: (n, d) => `${n} of ${d}`,
       crisisH: "It sounds urgent", crisisP: "Please reach out now. We'll be here when you're ready.",
     },
@@ -51,7 +51,7 @@
       askTitle: "Encuentre ayuda", askLede: "Cuéntenos qué está pasando. Le mostramos los programas que le sirven y exactamente por qué.",
       pathsTitle: "Caminos", pathsLede: "Empleos que usan las habilidades que ya tiene, y la capacitación para llegar.",
       dirTitle: "Programas", netTitle: "Red", netLede: "Para personal y socios: dónde hay ayuda hoy, dónde no, y qué hay que verificar.",
-      jobPh: "Agregue un trabajo que ha tenido", dirPh: "Renta, cuidado infantil, enfermería, autobús",
+      jobPh: "Agregue un trabajo que ha tenido", dirPh: "Renta, guardería, enfermería",
       credit: "Programas reales de la región de Charlotte, revisados el 9 de diciembre de 2026. Llame para confirmar. Hecho por Novexa Technologies.", source: "Código fuente",
       sayH: "Con sus propias palabras", sayPh: "Por ejemplo: Vivo en Charlotte con mis dos hijos. Trabajé en una tienda y quiero entrar al área de salud, pero no tengo carro.",
       privacy: "Nunca pedimos su nombre, dirección ni número de Seguro Social. Sus respuestas se quedan en este dispositivo.",
@@ -75,7 +75,7 @@
       match: (x) => `${Math.round(x * 100)}% de habilidades en común`, stepUp: "Paga más", wage: { lower: "Pago inicial", middle: "Pago medio", higher: "Pago más alto" },
       you: "Usted", mapEmptyH: "Empiece con un trabajo", mapEmptyP: "Agregue arriba un trabajo que ha tenido.", lgHot: "Paga más, capacitación cerca", lgTrain: "Capacitación cerca", lgNone: "Sin capacitación",
       tiles: ["Programas", "Lugares sin ayuda", "Un solo proveedor", "En español", "Por verificar"],
-      heatH: "Programas abiertos por condado", gapsH: "Donde la gente se queda sin ayuda", checkH: "Programas por verificar",
+      heatH: "Programas abiertos por condado", gapsH: "Donde la gente se queda sin ayuda", checkH: "Programas por verificar", gapsNone: "Cada tipo de ayuda se ofrece en los cuatro condados.", checkNone: (n) => `Los ${n} programas se verificaron en los últimos seis meses.`, singleH: "Donde hay una sola opción", singleSub: "Si este proveedor se llena o cierra, la gente aquí no tiene a dónde más ir.", more: (n) => `y ${n} más`,
       checked: (d) => `Verificado ${d}`, count: (n, d) => `${n} de ${d}`,
       crisisH: "Parece urgente", crisisP: "Por favor busque ayuda ahora. Aquí estaremos cuando quiera seguir.",
     },
@@ -150,7 +150,7 @@
   const statusPill = (s) => `<span class="pill ${s === "eligible" ? "ok" : "maybe"}">${s === "eligible" ? t("qualify") : t("may")}</span>`;
   function programRow(item, i) {
     const r = item.record;
-    return `<button class="row" data-prog="${i}"><span class="row-main"><span class="row-title">${esc(r.name)}</span><span class="row-sub">${esc(r.organization)}</span></span>${item.status ? statusPill(item.status) : ""}${CHEV}</button>`;
+    return `<button class="row" data-prog="${i}"><span class="row-main"><span class="row-title">${esc(L(r, "name"))}</span><span class="row-sub">${esc(r.organization)}</span></span>${item.status ? statusPill(item.status) : ""}${CHEV}</button>`;
   }
   let sheetItems = [];
   document.addEventListener("click", (e) => {
@@ -193,12 +193,12 @@
     const r = item.record, p = item.profile || P;
     const e = item.met ? item : Object.assign({ record: r }, NavRules.evaluate(r, Object.assign({}, p, { flags_complete: true }), NavRules.pctOfFpl(DATA.fpl, p.annual_income, p.household_size)));
     const rr = ruleRows(e, p);
-    $("#sheetBody").innerHTML = `<h2 id="sheetTitle">${esc(r.name)}</h2><p class="org">${esc(r.organization)}</p>
-      <div class="desc">${esc(r.description)}${r.capacity_status === "waitlist" ? ` <span class="pill maybe">${t("wait")}</span>` : ""}</div>
+    $("#sheetBody").innerHTML = `<h2 id="sheetTitle">${esc(L(r, "name"))}</h2><p class="org">${esc(r.organization)}</p>
+      <div class="desc">${esc(L(r, "description"))}${r.capacity_status === "waitlist" ? ` <span class="pill maybe">${t("wait")}</span>` : ""}</div>
       ${item.stale || NavRules.isStale(r, TODAY) ? `<p class="foot-note" style="color:var(--orange)">${t("stale")}</p>` : ""}
       ${answeredAny(p) ? `${rr.met ? `<p class="h">${t("whyH")}</p><div class="group">${rr.met}</div>` : ""}
       ${rr.confirm ? `<p class="h">${t("confirmH")}</p><div class="group">${rr.confirm}</div>` : ""}` : `<p class="h">${t("whoH")}</p><div class="group">${whoRows(r)}</div>`}
-      <p class="h">${t("nextH")}</p><div class="group"><div class="row"><span class="row-main">${esc(r.intake_steps)}</span></div></div>
+      <p class="h">${t("nextH")}</p><div class="group"><div class="row"><span class="row-main">${esc(L(r, "intake_steps"))}</span></div></div>
       ${r.contact_phone ? `<a class="filled" style="text-align:center" href="tel:${esc(r.contact_phone)}">${t("call")} ${esc(r.contact_phone)}</a>` : ""}
       ${r.contact_url ? `<a class="plainbtn" style="display:block;text-align:center" href="${esc(r.contact_url)}" target="_blank" rel="noopener">${t("site")}</a>` : ""}
       <p class="foot-note">${esc(r.id)} · ${esc(t("checked")(r.last_verified))}</p>`;
@@ -340,10 +340,10 @@
     if (!pathJobs.length && (P.past_occupations || []).length) pathJobs.push(...P.past_occupations);
     sheetItems = [];
     const steps = planSteps();
-    let html = `<div class="steps-card"><h2>${t("planH")}</h2><p class="sub">${t("planSub")}</p>${steps.map((r, i) => `<div class="step"><span class="n">${i + 1}</span><div><b>${esc(r.name)}</b><span>${esc(r.organization)}. ${esc(r.intake_steps)}.${r.contact_phone ? ` <a href="tel:${esc(r.contact_phone)}">${esc(r.contact_phone)}</a>` : ""}</span></div></div>`).join("")}${steps.length < 3 ? `<div class="step"><span class="n">${steps.length + 1}</span><div><b>211</b><span>${esc(t("call211"))}</span></div></div>` : ""}
+    let html = `<div class="steps-card"><h2>${t("planH")}</h2><p class="sub">${t("planSub")}</p>${steps.map((r, i) => `<div class="step"><span class="n">${i + 1}</span><div><b>${esc(L(r, "name"))}</b><span>${esc(r.organization)}. ${esc(L(r, "intake_steps"))}.${r.contact_phone ? ` <a href="tel:${esc(r.contact_phone)}">${esc(r.contact_phone)}</a>` : ""}</span></div></div>`).join("")}${steps.length < 3 ? `<div class="step"><span class="n">${steps.length + 1}</span><div><b>211</b><span>${esc(t("call211"))}</span></div></div>` : ""}
       <div class="actions"><button id="pr">${t("print")}</button><button id="cp">${t("copy")}</button></div></div>`;
     if (pw) {
-      html += `<h2 class="h big">${t("pathsH")}</h2><div class="group">${pw.pathways.map((p) => `<button class="row" data-path="${esc(p.occ.soc)}"><span class="row-main"><span class="row-title">${esc(p.occ.title)}</span><span class="row-sub">${t("match")(p.overlap)}${p.stepUp ? " · " + t("stepUp") : ""}</span></span>${CHEV}</button>`).join("")}</div>`;
+      html += `<h2 class="h big">${t("pathsH")}</h2><div class="group">${pw.pathways.map((p) => `<button class="row" data-path="${esc(p.occ.soc)}"><span class="row-main"><span class="row-title">${esc(L(p.occ, "title"))}</span><span class="row-sub">${t("match")(p.overlap)}${p.stepUp ? " · " + t("stepUp") : ""}</span></span>${CHEV}</button>`).join("")}</div>`;
     }
     for (const [need, items] of groups(m, pw)) {
       html += `<h2 class="h big">${esc(t("forNeed")(t("needs")[need]))}</h2><div class="group">${items.map((x) => { sheetItems.push(x); return programRow(x, sheetItems.length - 1); }).join("")}</div>`;
@@ -354,7 +354,7 @@
     const res = document.createElement("div"); res.innerHTML = html; flow().appendChild(res);
     res.scrollIntoView({ behavior: "smooth", block: "start" });
     $("#pr").addEventListener("click", () => window.print());
-    $("#cp").addEventListener("click", (e) => { const txt = steps.map((r, i) => `${i + 1}. ${r.name} (${r.organization}): ${r.intake_steps}. ${r.contact_phone || r.contact_url}`).join("\n"); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { e.target.textContent = t("copied"); }).catch(() => {}); });
+    $("#cp").addEventListener("click", (e) => { const txt = steps.map((r, i) => `${i + 1}. ${L(r, "name")} (${r.organization}): ${L(r, "intake_steps")}. ${r.contact_phone || r.contact_url}`).join("\n"); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { e.target.textContent = t("copied"); }).catch(() => {}); });
     $("#again").addEventListener("click", () => { restart(); window.scrollTo(0, 0); });
     res.querySelectorAll("[data-path]").forEach((b) => b.addEventListener("click", () => { pathJobs.splice(0, pathJobs.length, ...P.past_occupations); showTab("paths"); setTimeout(() => openPath(b.dataset.path), 250); }));
   }
@@ -362,8 +362,12 @@
   /* --------------------------------------------------------- pathways */
   const pathJobs = [];
   let lastPaths = null;
-  const occTitle = (soc) => (DATA.occupations.find((o) => o.soc === soc) || {}).title || soc;
+  const occTitle = (soc) => L(DATA.occupations.find((o) => o.soc === soc), "title") || soc;
   const shortTitle = (s) => s.replace(/, Except.*$/, "").replace(/Bookkeeping, Accounting, and Auditing Clerks/, "Bookkeeping Clerks").replace(/Computer User Support Specialists/, "IT Support Specialists").replace(/Laborers and Freight, Stock, and Material Movers, Hand/, "Material Movers").replace(/Welders, Cutters, Solderers, and Brazers/, "Welders").replace(/Heavy and Tractor-Trailer Truck Drivers/, "Truck Drivers (CDL)").replace(/Maintenance and Repair Workers, General/, "Maintenance and Repair").replace(/Customer Service Representatives/, "Customer Service Reps");
+  // Spanish text comes from data/charlotte-demo/es.json; English is the fallback.
+  const L = (o, k) => (lang === "es" && o && o[k + "_es"]) || (o && o[k]) || "";
+  const SK = (name) => (lang === "es" && DATA.skills_es && DATA.skills_es[name]) || name;
+  const occShort = (o) => (lang === "es" ? L(o, "title") : shortTitle(o.title));
   function pathProfile() { return Object.assign({}, P, { past_occupations: pathJobs, flags_complete: true }); }
   function renderPaths() {
     if (!DATA) return;
@@ -372,7 +376,7 @@
     if (!pathJobs.length) { lastPaths = null; $("#sky").innerHTML = sky(null) + `<div class="empty"><div><b>${t("mapEmptyH")}</b>${t("mapEmptyP")}</div></div>`; $("#pathList").innerHTML = ""; return; }
     lastPaths = NavRules.pathways(pathProfile(), DATA.occupations, DATA.directory, DATA.fpl, TODAY, 0);
     $("#sky").innerHTML = sky(lastPaths);
-    $("#pathList").innerHTML = `<div class="group" style="margin-top:12px">${lastPaths.pathways.slice(0, 8).map((p) => `<button class="row" data-soc="${esc(p.occ.soc)}"><span class="row-main"><span class="row-title">${esc(p.occ.title)}</span><span class="row-sub">${t("match")(p.overlap)} · ${p.occ.median_wage ? "$" + Math.round(p.occ.median_wage / 1000) + "K" : t("wage")[p.occ.wage_band]}</span></span>${p.stepUp && p.programs.length ? `<span class="pill ok">${t("stepUp")}</span>` : ""}${CHEV}</button>`).join("")}</div>`;
+    $("#pathList").innerHTML = `<div class="group" style="margin-top:12px">${lastPaths.pathways.slice(0, 8).map((p) => `<button class="row" data-soc="${esc(p.occ.soc)}"><span class="row-main"><span class="row-title">${esc(L(p.occ, "title"))}</span><span class="row-sub">${t("match")(p.overlap)} · ${p.occ.median_wage ? "$" + Math.round(p.occ.median_wage / 1000) + "K" : t("wage")[p.occ.wage_band]}</span></span>${p.stepUp && p.programs.length ? `<span class="pill ok">${t("stepUp")}</span>` : ""}${CHEV}</button>`).join("")}</div>`;
     document.querySelectorAll("#sky .star, #pathList [data-soc]").forEach((g) => {
       const go = () => openPath(g.dataset.soc);
       g.addEventListener("click", go); g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
@@ -382,10 +386,10 @@
     if (!lastPaths) return;
     const p = lastPaths.pathways.find((x) => x.occ.soc === soc); if (!p) return;
     sheetItems = p.programs.map((x) => Object.assign({}, x, { profile: pathProfile() }));
-    $("#sheetBody").innerHTML = `<h2 id="sheetTitle">${esc(p.occ.title)}</h2><p class="org">${p.occ.median_wage ? esc(t("median")(p.occ.median_wage)) : t("wage")[p.occ.wage_band]} · ${esc(p.occ.typical_entry)}</p>
+    $("#sheetBody").innerHTML = `<h2 id="sheetTitle">${esc(L(p.occ, "title"))}</h2><p class="org">${p.occ.median_wage ? esc(t("median")(p.occ.median_wage)) : t("wage")[p.occ.wage_band]} · ${esc(L(p.occ, "typical_entry"))}</p>
       <div class="desc"><b>${t("match")(p.overlap)}</b><div class="meter"><i style="width:${Math.round(p.overlap * 100)}%"></i></div></div>
-      <p class="h">${t("haveH")}</p><div class="group">${p.transferable.map((s) => `<div class="row"><span class="mark ok">✓</span><span class="row-main">${esc(s)}</span></div>`).join("") || `<div class="row">—</div>`}</div>
-      <p class="h">${t("buildH")}</p><div class="group">${p.gaps.length ? p.gaps.map((s) => `<div class="row"><span class="mark q">+</span><span class="row-main">${esc(s)}</span></div>`).join("") : `<div class="row"><span class="row-main">${t("buildNone")}</span></div>`}</div>
+      <p class="h">${t("haveH")}</p><div class="group">${p.transferable.slice(0, 6).map((s) => `<div class="row"><span class="mark ok">✓</span><span class="row-main">${esc(SK(s))}</span></div>`).join("") || `<div class="row">—</div>`}${p.transferable.length > 6 ? `<div class="row"><span class="row-main" style="color:var(--label3)">${esc(t("more")(p.transferable.length - 6))}</span></div>` : ""}</div>
+      <p class="h">${t("buildH")}</p><div class="group">${p.gaps.length ? p.gaps.slice(0, 6).map((s) => `<div class="row"><span class="mark q">+</span><span class="row-main">${esc(SK(s))}</span></div>`).join("") : `<div class="row"><span class="row-main">${t("buildNone")}</span></div>`}</div>
       <p class="h">${t("trainH")}</p>${p.programs.length ? `<div class="group">${sheetItems.map((x, i) => programRow(x, i)).join("")}</div>` : `<p class="foot-note">${t("noTrain")}</p>`}<p class="foot-note">${esc(t("dataNote"))}</p>`;
     $("#sheet").open ? null : $("#sheet").showModal();
   }
@@ -405,13 +409,13 @@
     items.forEach((p, i) => {
       const y = rowY(i);
       // Farther right = fewer skills carry over. Long names pull in just enough to stay readable.
-      const labelW = (shortTitle(p.occ.title).length + 5) * (small ? 7.3 : 7.5);
+      const labelW = (occShort(p.occ).length + 5) * (small ? 7.3 : 7.5);
       const size0 = { lower: 4.5, middle: 6, higher: 8 }[p.occ.wage_band];
       const x = Math.min(cx + near + (1 - p.overlap) * span, W - labelW - size0 - 12);
       const size = { lower: 4.5, middle: 6, higher: 8 }[p.occ.wage_band];
       const hot = p.programs.length && p.stepUp, col = hot ? "#FFFFFF" : p.programs.length ? "#8FB0FF" : "#5B6378";
       g += `<path d="M${cx} ${youY} C ${cx + (x - cx) * .55} ${youY}, ${cx + (x - cx) * .45} ${y}, ${x} ${y}" fill="none" stroke="${hot ? "#8FB0FF" : col}" stroke-opacity="${(0.25 + p.overlap * 0.6).toFixed(2)}" stroke-width="${(0.7 + p.overlap * 2).toFixed(2)}"/>`;
-      g += `<g class="star" data-soc="${esc(p.occ.soc)}" tabindex="0" role="button" aria-label="${esc(p.occ.title)}, ${esc(t("match")(p.overlap))}" style="animation-delay:${i * 55}ms">${hot ? `<circle cx="${x}" cy="${y}" r="${size * 2.4}" fill="#2F6BFF" fill-opacity=".45"/>` : ""}<circle class="hit" cx="${x}" cy="${y}" r="${size + 9}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${size}" fill="${col}"/><text class="lbl" x="${x + size + 8}" y="${y + 4.5}">${esc(shortTitle(p.occ.title))} <tspan class="pct">${Math.round(p.overlap * 100)}%</tspan></text></g>`;
+      g += `<g class="star" data-soc="${esc(p.occ.soc)}" tabindex="0" role="button" aria-label="${esc(L(p.occ, "title"))}, ${esc(t("match")(p.overlap))}" style="animation-delay:${i * 55}ms">${hot ? `<circle cx="${x}" cy="${y}" r="${size * 2.4}" fill="#2F6BFF" fill-opacity=".45"/>` : ""}<circle class="hit" cx="${x}" cy="${y}" r="${size + 9}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${size}" fill="${col}"/><text class="lbl" x="${x + size + 8}" y="${y + 4.5}">${esc(occShort(p.occ))} <tspan class="pct">${Math.round(p.overlap * 100)}%</tspan></text></g>`;
     });
     g += `<circle cx="${cx}" cy="${youY}" r="20" fill="#fff" fill-opacity=".1"/><circle cx="${cx}" cy="${youY}" r="9" fill="#fff"/><text class="lbl" x="${cx}" y="${youY + 34}" text-anchor="middle" style="font-weight:600">${esc(t("you"))}</text>`;
     const lg = [["#FFFFFF", t("lgHot")], ["#8FB0FF", t("lgTrain")], ["#5B6378", t("lgNone")]];
@@ -426,9 +430,9 @@
       const q = input.value.trim().toLowerCase();
       if (!q) { list.innerHTML = ""; items = []; return; }
       const syn = Object.entries(JOBWORDS).filter(([k]) => k.startsWith(q) || q.startsWith(k)).map(([, s]) => s);
-      items = DATA.occupations.filter((o) => o.title.toLowerCase().includes(q) || syn.includes(o.soc)).slice(0, 6);
+      items = DATA.occupations.filter((o) => (o.title + " " + (o.title_es || "")).toLowerCase().includes(q) || syn.includes(o.soc)).slice(0, 6);
       active = items.length ? 0 : -1;
-      list.innerHTML = items.map((o, i) => `<li class="row" role="option" aria-selected="${i === active}" data-i="${i}"><span class="row-main">${esc(o.title)}</span></li>`).join("");
+      list.innerHTML = items.map((o, i) => `<li class="row" role="option" aria-selected="${i === active}" data-i="${i}"><span class="row-main">${esc(L(o, "title"))}</span></li>`).join("");
       list.querySelectorAll("li").forEach((li) => li.addEventListener("click", () => pick(+li.dataset.i)));
     }
     function pick(i) { const o = items[i]; if (!o) return; onPick(o); input.value = ""; list.innerHTML = ""; input.focus(); }
@@ -446,13 +450,13 @@
   function renderDirectory() {
     if (!DATA) return;
     const q = ($("#dirSearch").value || "").trim().toLowerCase();
-    const hits = DATA.directory.filter((r) => !q || [r.name, r.organization, r.description, r.category, r.counties].join(" ").toLowerCase().includes(q));
+    const hits = DATA.directory.filter((r) => !q || [r.name, r.name_es, r.organization, r.description, r.description_es, r.category, r.counties].join(" ").toLowerCase().includes(q));
     const by = {};
     for (const r of hits) (by[r.category] = by[r.category] || []).push(r);
     let html = `<p class="foot-note" style="margin:0 4px 6px">${t("count")(hits.length, DATA.directory.length)}</p>`;
     for (const cat of Object.keys(T.en.needs)) {
       if (!by[cat]) continue;
-      html += `<p class="h">${esc(t("needs")[cat])}</p><div class="group">${by[cat].map((r) => { return `<button class="row" data-rec="${esc(r.id)}"><span class="row-main"><span class="row-title">${esc(r.name)}</span><span class="row-sub">${esc(r.counties.replace(/;/g, ", "))}</span></span>${CHEV}</button>`; }).join("")}</div>`;
+      html += `<p class="h">${esc(t("needs")[cat])}</p><div class="group">${by[cat].map((r) => { return `<button class="row" data-rec="${esc(r.id)}"><span class="row-main"><span class="row-title">${esc(L(r, "name"))}</span><span class="row-sub">${esc(r.counties.replace(/;/g, ", "))}</span></span>${CHEV}</button>`; }).join("")}</div>`;
     }
     $("#dirList").innerHTML = html;
   }
@@ -463,20 +467,21 @@
     const cats = Object.keys(T.en.needs), counties = DATA.counties;
     const open = DATA.directory.filter((r) => r.capacity_status !== "closed");
     const cell = (cat, c) => open.filter((r) => r.category === cat && NavRules.split(r.counties).includes(c)).length;
-    const gaps = []; let singles = 0;
-    const rows = cats.map((cat) => `<tr><th scope="row">${esc(t("needs")[cat])}</th>${counties.map((c) => { const n = cell(cat, c); if (!n) gaps.push([cat, c]); if (n === 1) singles++; return `<td class="c${Math.min(n, 4)}">${n}</td>`; }).join("")}</tr>`).join("");
+    const gaps = [], singleList = []; let singles = 0;
+    const rows = cats.map((cat) => `<tr><th scope="row">${esc(t("needs")[cat])}</th>${counties.map((c) => { const n = cell(cat, c); if (!n) gaps.push([cat, c]); if (n === 1) { singles++; singleList.push([cat, c, open.find((r) => r.category === cat && NavRules.split(r.counties).includes(c))]); } return `<td class="c${Math.min(n, 4)}">${n}</td>`; }).join("")}</tr>`).join("");
     const stale = DATA.directory.filter((r) => NavRules.isStale(r, TODAY));
     const es = DATA.directory.filter((r) => NavRules.split(r.languages).includes("es")).length;
     const vals = [DATA.directory.length, gaps.length, singles, Math.round((100 * es) / DATA.directory.length) + "%", stale.length];
     const colors = ["#2F6BFF", "#D70015", "#B25E00", "#1F8A4C", "#6E6E73"];
     $("#netBody").innerHTML = `<div class="tiles">${t("tiles").map((l, i) => `<div class="tile"><div class="t" style="color:${colors[i]}">${esc(l)}</div><div class="v">${vals[i]}</div></div>`).join("")}</div>
       <h2 class="h big">${t("heatH")}</h2><div class="gridcard"><table class="heat"><thead><tr><th></th>${counties.map((c) => `<th scope="col" title="${esc(c)}">${esc(window.innerWidth < 600 ? c.slice(0, 4) + "." : c)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
-      <h2 class="h big">${t("gapsH")}</h2><div class="group">${gaps.map(([cat, c]) => `<div class="row"><span class="mark no">●</span><span class="row-main"><span class="row-title">${esc(t("needs")[cat])}</span><span class="row-sub">${esc(c)} County</span></span></div>`).join("")}</div>
-      <h2 class="h big">${t("checkH")}</h2><div class="group">${stale.map((r) => `<div class="row"><span class="row-main"><span class="row-title">${esc(r.name)}</span><span class="row-sub">${esc(t("checked")(r.last_verified))}</span></span></div>`).join("")}</div>`;
+      <h2 class="h big">${t("gapsH")}</h2>${gaps.length ? `<div class="group">${gaps.map(([cat, c]) => `<div class="row"><span class="mark no">●</span><span class="row-main"><span class="row-title">${esc(t("needs")[cat])}</span><span class="row-sub">${esc(c)}</span></span></div>`).join("")}</div>` : `<div class="group"><div class="row"><span class="mark ok">✓</span><span class="row-main">${esc(t("gapsNone"))}</span></div></div>`}
+      <h2 class="h big">${t("singleH")}</h2><p class="foot-note" style="margin:-2px 4px 8px">${esc(t("singleSub"))}</p><div class="group">${singleList.map(([cat, c, r]) => `<button class="row" data-rec="${esc(r.id)}"><span class="row-main"><span class="row-title">${esc(t("needs")[cat])} · ${esc(c)}</span><span class="row-sub">${esc(r.organization)}</span></span>${CHEV}</button>`).join("")}</div>
+      <h2 class="h big">${t("checkH")}</h2><div class="group">${stale.length ? stale.map((r) => `<div class="row"><span class="row-main"><span class="row-title">${esc(L(r, "name"))}</span><span class="row-sub">${esc(t("checked")(r.last_verified))}</span></span></div>`).join("") : `<div class="row"><span class="mark ok">✓</span><span class="row-main">${esc(t("checkNone")(DATA.directory.length))}</span></div>`}</div>`;
   }
 
   /* --------------------------------------------------------------- boot */
-  fetch("data.json?v=7").then((r) => r.json()).then((d) => {
+  fetch("data.json?v=8").then((r) => r.json()).then((d) => {
     DATA = d;
     typeahead($("#jobSearch"), $("#jobSuggest"), (o) => { if (!pathJobs.includes(o.soc)) pathJobs.push(o.soc); renderPaths(); });
     $("#dirSearch").addEventListener("input", renderDirectory);
