@@ -105,3 +105,79 @@ def test_cli_runs_end_to_end():
                           "--profile", "-", "--today", "2026-12-09"], input=profile,
                          capture_output=True, text=True, check=True)
     assert json.loads(out.stdout)["matches"][0]["id"] == "R010"
+
+
+sys.path.insert(0, os.path.join(ROOT, "skills", "pathways", "scripts"))
+import pathways  # noqa: E402
+
+OCC = pathways.load_occupations(os.path.join(ROOT, "data", "occupations_sample.csv"))
+CLT = match.load_directory(os.path.join(ROOT, "data", "charlotte-demo", "directory.csv"))
+
+
+def test_overlap_math():
+    assert pathways.overlap({"A": 4, "B": 2}, {"A": 4, "B": 2}) == 1.0
+    assert pathways.overlap({"A": 4}, {"B": 4}) == 0.0
+    assert pathways.overlap({"A": 4, "B": 2}, {"A": 2}) == round(2 / 6, 3)
+
+
+def test_pathways_from_customer_service():
+    profile = {"county": "Mecklenburg", "age": 29, "household_size": 2, "annual_income": 30000,
+               "past_occupations": ["43-4051.00"], "flags_complete": True}
+    res = pathways.pathways(profile, OCC, CLT, FPL, TODAY, top=3)
+    first = res["pathways"][0]
+    assert first["step_up"] is True
+    assert first["training_programs"], "top pathway should have a program"
+    assert "Active Listening" in first["transferable_skills"]
+    assert all(p["soc"] != "43-4051.00" for p in res["pathways"])
+
+
+def test_pathways_respect_eligibility():
+    # Gaston resident aged 20: CDL needs 21+, so no C005 even if trucking ranks
+    profile = {"county": "Gaston", "age": 20, "household_size": 1, "annual_income": 18000,
+               "past_occupations": ["53-7062.00"], "flags_complete": True}
+    res = pathways.pathways(profile, OCC, CLT, FPL, TODAY, top=0)
+    ids = {p["id"] for pw in res["pathways"] for p in pw["training_programs"]}
+    assert "C005" not in ids
+    assert "C007" in ids  # welding serves Gaston, 18+
+
+
+def test_charlotte_directory_is_clean():
+    errors, _ = validate.check(CLT, TODAY)
+    assert errors == []
+
+
+def test_javascript_rules_match_python():
+    import shutil
+    if not shutil.which("node"):
+        import pytest
+        pytest.skip("node not installed")
+    subprocess.run([sys.executable, os.path.join(ROOT, "tools", "build_demo.py")], check=True, capture_output=True)
+    profiles = [
+        {"county": "Mecklenburg", "age": 29, "household_size": 2, "annual_income": 30000,
+         "needs": ["training", "childcare", "transportation"], "flags": ["has_children"],
+         "flags_complete": True, "past_occupations": ["43-4051.00", "41-2031.00"], "language": "es"},
+        {"county": "Gaston", "age": 20, "household_size": 1, "annual_income": 18000,
+         "needs": ["training", "housing"], "past_occupations": ["53-7062.00"]},
+        {"county": "Union", "age": 45, "needs": ["utilities", "childcare", "small_business"],
+         "flags_complete": True},
+        {"county": "Cabarrus", "age": 33, "household_size": 9, "annual_income": 52000,
+         "needs": [], "past_occupations": ["31-1131.00"], "flags": [], "flags_complete": True},
+    ]
+    out = subprocess.run(["node", os.path.join(ROOT, "tests", "parity.js")],
+                         input=json.dumps({"profiles": profiles, "today": "2026-12-09"}),
+                         capture_output=True, text=True, check=True)
+    js = json.loads(out.stdout)
+    for p, j in zip(profiles, js):
+        py = match.match(CLT, p, FPL, TODAY, top=0)
+        assert j["pct"] == py["profile_summary"]["percent_of_poverty_line"]
+        assert [m[0] for m in j["matches"]] == [m["id"] for m in py["matches"]]
+        assert [m[1] for m in j["matches"]] == [m["status"] for m in py["matches"]]
+        assert [m[2] for m in j["matches"]] == [m["score"] for m in py["matches"]]
+        assert j["excluded"] == sorted(e["id"] for e in py["excluded"])
+        assert j["unmet"] == py["unmet_needs"]
+        pw = pathways.pathways(p, OCC, CLT, FPL, TODAY, top=0)["pathways"]
+        assert [x[0] for x in j["pathways"]] == [x["soc"] for x in pw]
+        assert [x[1] for x in j["pathways"]] == [x["skill_overlap"] for x in pw]
+        assert [x[3] for x in j["pathways"]] == [x["transferable_skills"] for x in pw]
+        assert [x[4] for x in j["pathways"]] == [x["skills_to_build"] for x in pw]
+        assert [[y[0] for y in x[5]] for x in j["pathways"]] == [[y["id"] for y in x["training_programs"]] for x in pw]

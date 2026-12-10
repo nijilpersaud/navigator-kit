@@ -2,6 +2,8 @@
 
 **Turn any community resource directory into an AI navigator that can't make up a program.**
 
+**[Try the live demo →](https://nijilpersaud.github.io/navigator-kit/)** (Charlotte region, synthetic data, English and Spanish)
+
 Navigator Kit is an open-source plugin for Claude. It helps a resident or job seeker find the few programs that actually fit them, in a short plain-language conversation, in English or Spanish. And it shows a network's leaders where their community has no help to offer.
 
 What makes it different: **the AI never decides who qualifies.** Eligibility is decided by small, readable rules in plain Python, run against the directory. Claude holds the conversation, collects only the facts the rules need, runs the rules, and explains the results. Every recommendation comes with its receipts: why it fits, what still needs confirming, and the directory record it came from.
@@ -14,9 +16,10 @@ What makes it different: **the AI never decides who qualifies.** Eligibility is 
 |---|---|---|
 | [`navigator`](skills/navigator/SKILL.md) | Residents, job seekers, front-desk staff | Short interview (no name, address or SSN), rule-based matching with reasons, honest "we don't have that here", next three steps, human hand-off, crisis safety first |
 | [`ecosystem-map`](skills/ecosystem-map/SKILL.md) | Funders, workforce boards, chambers, network leads | Map of help by county: gaps, single points of failure, no-Spanish options, stale listings |
+| [`pathways`](skills/pathways/SKILL.md) | Job seekers, career coaches | Jobs within reach from the work someone has already done: skills that carry over, skills to build, and training they likely qualify for |
 | [`directory-steward`](skills/directory-steward/SKILL.md) | Whoever keeps the directory | Finds errors and listings unverified for six months, drafts the verification outreach |
 
-All three skills share one directory format (a CSV anyone can edit in a spreadsheet) and standard-library Python scripts. No database, no server, no API keys.
+All four skills share one directory format (a CSV anyone can edit in a spreadsheet) and standard-library Python scripts. No database, no server, no API keys.
 
 ## How it works
 
@@ -57,6 +60,10 @@ See [`examples/demo-conversation.md`](examples/demo-conversation.md) for a full 
 
 The sample directory describes three **fictional** counties (Riverbend, Oak Hollow, Pine Ridge). Every program, phone number and link in it is made up.
 
+## Live demo
+
+[`docs/`](docs/) is a static web app that runs the same rules in the browser ([`docs/rules.js`](docs/rules.js)). A test checks that the JavaScript and Python rules give identical results. Rebuild its data with `python3 tools/build_demo.py`. Nothing a visitor enters leaves their browser.
+
 ## Use your own directory
 
 1. Export your directory to CSV with the columns in [`data/sample_directory.csv`](data/sample_directory.csv).
@@ -75,6 +82,7 @@ Income limits use the HHS poverty guidelines in [`data/fpl_2026.json`](data/fpl_
 ## Roadmap
 
 - Small-business navigation (licenses, capital, mentors)
+- Load O*NET's published skill ratings and local wage data for pathways
 - Referral hand-off with consent, so a program can follow up
 - Outcome tracking (did they enroll?) with privacy-preserving counts
 - More languages

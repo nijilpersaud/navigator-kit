@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navigator Kit · Charlotte region demo</title>
+<meta name="description" content="A working demo of Navigator Kit: plain-language intake, rule-based matching with reasons, and career pathways. Synthetic data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230B6B5E%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial%27%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">N</div>
+    <div>
+      <div class="title" data-t="appTitle">Find help and your next job</div>
+      <div class="sub"><span data-t="region">Charlotte region</span> · <span class="pill" data-t="demoPill">Demo · synthetic data</span></div>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="lang" id="langBtn" aria-label="Español / English">ES</button>
+    <button class="urgent" id="urgentBtn" data-t="urgent">Need help now?</button>
+  </div>
+</header>
+
+<main id="main">
+  <section id="tab-nav" class="tab active" aria-labelledby="t-nav">
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="composer" id="composer"></div>
+  </section>
+
+  <section id="tab-paths" class="tab" aria-labelledby="t-paths" hidden>
+    <h1 data-t="pathsH">Jobs within reach</h1>
+    <p class="muted" data-t="pathsP">Pick jobs you've done. We'll show jobs that use the same skills, what to learn, and training near you.</p>
+    <div class="search">
+      <input id="jobSearch" type="search" autocomplete="off" aria-label="Search jobs" data-tp="jobSearchPh" placeholder="Type a job you've had, like cashier">
+      <ul id="jobSuggest" class="suggest" role="listbox"></ul>
+    </div>
+    <div id="jobChips" class="chips"></div>
+    <div id="pathResults"></div>
+  </section>
+
+  <section id="tab-dir" class="tab" aria-labelledby="t-dir" hidden>
+    <h1 data-t="dirH">All programs</h1>
+    <div class="search">
+      <input id="dirSearch" type="search" autocomplete="off" aria-label="Search programs" data-tp="dirSearchPh" placeholder="Search: rent, childcare, nursing, bus…">
+    </div>
+    <div id="dirResults" class="cards"></div>
+  </section>
+
+  <section id="tab-about" class="tab" aria-labelledby="t-about" hidden>
+    <h1 data-t="aboutH">How this works</h1>
+    <div class="card prose" id="aboutBody"></div>
+  </section>
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="Sections">
+  <button role="tab" id="t-nav" aria-controls="tab-nav" aria-selected="true" data-tab="nav"><span class="ico" aria-hidden="true">💬</span><span data-t="tabNav">Navigator</span></button>
+  <button role="tab" id="t-paths" aria-controls="tab-paths" aria-selected="false" data-tab="paths"><span class="ico" aria-hidden="true">🧭</span><span data-t="tabPaths">Pathways</span></button>
+  <button role="tab" id="t-dir" aria-controls="tab-dir" aria-selected="false" data-tab="dir"><span class="ico" aria-hidden="true">🔎</span><span data-t="tabDir">Programs</span></button>
+  <button role="tab" id="t-about" aria-controls="tab-about" aria-selected="false" data-tab="about"><span class="ico" aria-hidden="true">ⓘ</span><span data-t="tabAbout">About</span></button>
+</nav>
+
+<dialog id="urgentDlg" aria-labelledby="urgentH">
+  <h2 id="urgentH" data-t="urgentH">Get help right now</h2>
+  <ul class="urgentlist">
+    <li><b>988</b> <span data-t="u988">Call or text: Suicide &amp; Crisis Lifeline, any time</span></li>
+    <li><b>911</b> <span data-t="u911">If you or someone else is in danger</span></li>
+    <li><b>211</b> <span data-t="u211">Call or text for local help with food, housing and bills</span></li>
+  </ul>
+  <form method="dialog"><button class="primary" data-t="close">Close</button></form>
+</dialog>
+
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
