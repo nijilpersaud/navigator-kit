@@ -8,7 +8,7 @@
   const T = {
     en: {
       skip: "Skip to content", appTitle: "Find help and your next job", region: "Charlotte region",
-      demoPill: "Demo · synthetic data", urgent: "Need help now?", urgentH: "Get help right now",
+      demoPill: "Demo data", urgent: "Need help now?", urgentH: "Get help right now",
       u988: "Call or text: Suicide & Crisis Lifeline, any time", u911: "If you or someone else is in danger",
       u211: "Call or text for local help with food, housing and bills", close: "Close",
       tabNav: "Navigator", tabPaths: "Pathways", tabDir: "Programs", tabAbout: "About",
@@ -52,7 +52,7 @@
     },
     es: {
       skip: "Ir al contenido", appTitle: "Encuentre ayuda y su próximo empleo", region: "Región de Charlotte",
-      demoPill: "Demostración · datos ficticios", urgent: "¿Necesita ayuda ya?", urgentH: "Ayuda inmediata",
+      demoPill: "Datos de prueba", urgent: "¿Necesita ayuda ya?", urgentH: "Ayuda inmediata",
       u988: "Llame o envíe un mensaje: Línea de Crisis y Suicidio, a toda hora", u911: "Si usted u otra persona está en peligro",
       u211: "Llame o envíe un mensaje para ayuda local con comida, vivienda y facturas", close: "Cerrar",
       tabNav: "Asistente", tabPaths: "Caminos", tabDir: "Programas", tabAbout: "Acerca de",
