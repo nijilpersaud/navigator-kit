@@ -34,7 +34,7 @@
       none: (n) => `Nothing here yet for ${n.toLowerCase()} in your county. 211 may know of other help.`,
       pathsH: "Jobs within reach", seeMap: "See all on the map",
       whyH: "Why it fits", confirmH: "Bring or confirm", nextH: "Next step", call: "Call", web: "Website", stale: "Not checked in over six months. Call first.",
-      ruleCounty: "Serves", ruleAge: "Ages", ruleIncome: "Income limit", ruleReq: "Requires", ruleOpen: "Taking applications",
+      ruleCounty: "Serves", ruleAge: "Ages", ruleIncome: "Income limit", ruleReq: "Requires", ruleOpen: "Taking applications", whoH: "Who it's for", whoAll: "Anyone living in these counties", inCounty: (c) => `Lives in ${c}`, ageBand: (lo, hi) => hi != null ? `Ages ${lo} to ${hi}` : `Ages ${lo} and up`, incomeLine: (pct, amt) => `Household income up to ${pct}% of poverty`, incomeEx: (amt) => `About $${amt.toLocaleString("en-US")} a year for a family of 3`, kidsReq: "Has children at home", checkFit: "Answer a few questions to see if it fits you",
       kids: "Children at home", unknown: "Not answered",
       haveH: "Skills you already have", buildH: "Skills to build", buildNone: "You already have the core skills.", trainH: "Training near you", noTrain: "No training listed for this yet. A job center can help.",
       match: (x) => `${Math.round(x * 100)}% skills match`, stepUp: "Pays more", wage: { lower: "Entry pay", middle: "Middle pay", higher: "Higher pay" },
@@ -69,7 +69,7 @@
       none: (n) => `Aún no hay nada de ${n.toLowerCase()} en su condado. El 211 puede saber de otra ayuda.`,
       pathsH: "Empleos a su alcance", seeMap: "Ver todos en el mapa",
       whyH: "Por qué le sirve", confirmH: "Traiga o confirme", nextH: "Siguiente paso", call: "Llamar", web: "Sitio web", stale: "No verificado en más de seis meses. Llame primero.",
-      ruleCounty: "Atiende", ruleAge: "Edades", ruleIncome: "Límite de ingreso", ruleReq: "Requiere", ruleOpen: "Acepta solicitudes",
+      ruleCounty: "Atiende", ruleAge: "Edades", ruleIncome: "Límite de ingreso", ruleReq: "Requiere", ruleOpen: "Acepta solicitudes", whoH: "Para quién es", whoAll: "Cualquier persona que viva en estos condados", inCounty: (c) => `Vive en ${c}`, ageBand: (lo, hi) => hi != null ? `Edades de ${lo} a ${hi}` : `Desde los ${lo} años`, incomeLine: (pct, amt) => `Ingreso del hogar hasta ${pct}% del nivel de pobreza`, incomeEx: (amt) => `Unos $${amt.toLocaleString("en-US")} al año para una familia de 3`, kidsReq: "Tiene hijos en casa", checkFit: "Responda unas preguntas para ver si le sirve",
       kids: "Niños en el hogar", unknown: "Sin responder",
       haveH: "Habilidades que ya tiene", buildH: "Habilidades por desarrollar", buildNone: "Ya tiene las habilidades principales.", trainH: "Capacitación cerca", noTrain: "Aún no hay capacitación para esto. Un centro de empleo puede ayudar.",
       match: (x) => `${Math.round(x * 100)}% de habilidades en común`, stepUp: "Paga más", wage: { lower: "Pago inicial", middle: "Pago medio", higher: "Pago más alto" },
@@ -175,6 +175,20 @@
     e.met.forEach((x) => each(x, "✓", "ok")); e.notMet.forEach((x) => each(x, "✕", "no"));
     return { met: out.join(""), confirm: e.toConfirm.map((x) => { out.length = 0; each(x, "?", "q"); return out[0]; }).join("") };
   }
+  // Shown when the person hasn't answered anything yet: the program's own rules, in plain words.
+  function whoRows(r) {
+    const rows = [];
+    const row = (title, sub) => rows.push(`<div class="row"><span class="row-main"><span class="row-title">${esc(title)}</span>${sub ? `<span class="row-sub">${esc(sub)}</span>` : ""}</span></div>`);
+    const cs = NavRules.split(r.counties);
+    row(t("inCounty")(cs.length === 1 ? cs[0] + " County" : cs.slice(0, -1).join(", ") + (lang === "es" ? " o " : " or ") + cs[cs.length - 1] + (lang === "es" ? "" : " County")));
+    const lo = parseInt(r.min_age, 10), hi = parseInt(r.max_age, 10);
+    if (!isNaN(lo) || !isNaN(hi)) row(t("ageBand")(isNaN(lo) ? 0 : lo, isNaN(hi) ? null : hi));
+    const pct = parseFloat(r.max_income_pct_fpl);
+    if (!isNaN(pct)) row(t("incomeLine")(pct), t("incomeEx")(Math.round((NavRules.povertyLine(DATA.fpl, 3) * pct) / 100 / 10) * 10));
+    if (NavRules.split(r.requires).includes("has_children")) row(t("kidsReq"));
+    return rows.join("");
+  }
+  const answeredAny = (p) => p.county !== undefined || p.age !== undefined || p.annual_income !== undefined || p._kids;
   function openProgram(item) {
     const r = item.record, p = item.profile || P;
     const e = item.met ? item : Object.assign({ record: r }, NavRules.evaluate(r, Object.assign({}, p, { flags_complete: true }), NavRules.pctOfFpl(DATA.fpl, p.annual_income, p.household_size)));
@@ -182,8 +196,8 @@
     $("#sheetBody").innerHTML = `<h2 id="sheetTitle">${esc(r.name)}</h2><p class="org">${esc(r.organization)}</p>
       <div class="desc">${esc(r.description)}${r.capacity_status === "waitlist" ? ` <span class="pill maybe">${t("wait")}</span>` : ""}</div>
       ${item.stale || NavRules.isStale(r, TODAY) ? `<p class="foot-note" style="color:var(--orange)">${t("stale")}</p>` : ""}
-      ${rr.met ? `<p class="h">${t("whyH")}</p><div class="group">${rr.met}</div>` : ""}
-      ${rr.confirm ? `<p class="h">${t("confirmH")}</p><div class="group">${rr.confirm}</div>` : ""}
+      ${answeredAny(p) ? `${rr.met ? `<p class="h">${t("whyH")}</p><div class="group">${rr.met}</div>` : ""}
+      ${rr.confirm ? `<p class="h">${t("confirmH")}</p><div class="group">${rr.confirm}</div>` : ""}` : `<p class="h">${t("whoH")}</p><div class="group">${whoRows(r)}</div>`}
       <p class="h">${t("nextH")}</p><div class="group"><div class="row"><span class="row-main">${esc(r.intake_steps)}</span></div></div>
       ${r.contact_phone ? `<a class="filled" style="text-align:center" href="tel:${esc(r.contact_phone)}">${t("call")} ${esc(r.contact_phone)}</a>` : ""}
       ${r.contact_url ? `<a class="plainbtn" style="display:block;text-align:center" href="${esc(r.contact_url)}" target="_blank" rel="noopener">${t("site")}</a>` : ""}
@@ -462,7 +476,7 @@
   }
 
   /* --------------------------------------------------------------- boot */
-  fetch("data.json?v=6").then((r) => r.json()).then((d) => {
+  fetch("data.json?v=7").then((r) => r.json()).then((d) => {
     DATA = d;
     typeahead($("#jobSearch"), $("#jobSuggest"), (o) => { if (!pathJobs.includes(o.soc)) pathJobs.push(o.soc); renderPaths(); });
     $("#dirSearch").addEventListener("input", renderDirectory);

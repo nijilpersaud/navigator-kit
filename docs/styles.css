@@ -108,8 +108,8 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.32)}
 dialog.sheet[open]{animation:up .32s cubic-bezier(.2,.9,.25,1)}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .grabber{width:36px;height:5px;border-radius:3px;background:rgba(60,60,67,.3);margin:0 auto 6px}
-.sheet-close{position:absolute;right:18px;top:10px;font-weight:600}
-.sheet h2{font-size:24px;font-weight:700;margin:22px 4px 2px;letter-spacing:-.01em}
+.sheet-close{position:absolute;right:12px;top:10px;font-weight:600;padding:6px 8px;min-height:36px}
+.sheet h2{font-size:24px;font-weight:700;margin:34px 4px 2px;letter-spacing:-.01em}
 .sheet .org{color:var(--label3);margin:0 4px 14px}
 .sheet .desc{background:var(--cell);border-radius:var(--r-cell);padding:14px 16px;line-height:1.4}
 .mark{font-weight:700;flex:none;width:22px;text-align:center}
@@ -152,3 +152,6 @@ dialog.sheet[open]{animation:up .32s cubic-bezier(.2,.9,.25,1)}
   .heat td{height:36px}
 }
 a[href^="tel:"]{white-space:nowrap}
+
+#sheetBody:focus{outline:none}
+.sheet-close:focus:not(:focus-visible){outline:none}
