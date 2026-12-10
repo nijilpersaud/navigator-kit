@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Navigator Kit · Charlotte region demo</title>
-<meta name="description" content="A working demo of Navigator Kit: plain-language intake, rule-based matching with reasons, and career pathways. Synthetic data.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230B6B5E%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial%27%3EN%3C/text%3E%3C/svg%3E">
+<title>Charlotte Navigator · demo by Novexa</title>
+<meta name="description" content="A working demo: tell it what's going on, see the programs that fit and why, and the better jobs already within reach. Made-up programs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2315110F%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23F47A20%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">Skip to content</a>
 <header class="top">
   <div class="brand">
-    <div class="mark" aria-hidden="true">N</div>
+    <span class="dot" aria-hidden="true"></span>
     <div>
-      <div class="title" data-t="appTitle">Find help and your next job</div>
-      <div class="sub"><span data-t="region">Charlotte region</span> · <span class="pill" data-t="demoPill">Demo data</span></div>
+      <div class="title" data-t="appTitle">Charlotte Navigator</div>
+      <div class="sub" data-t="sub">Demo with made-up programs</div>
     </div>
   </div>
   <div class="actions">
@@ -25,52 +27,67 @@
 </header>
 
 <main id="main">
-  <section id="tab-nav" class="tab active" aria-labelledby="t-nav">
-    <div class="chat" id="chat" aria-live="polite"></div>
-    <div class="composer" id="composer"></div>
-  </section>
-
-  <section id="tab-paths" class="tab" aria-labelledby="t-paths" hidden>
-    <h1 data-t="pathsH">Jobs within reach</h1>
-    <p class="muted" data-t="pathsP">Pick jobs you've done. We'll show jobs that use the same skills, what to learn, and training near you.</p>
-    <div class="search">
-      <input id="jobSearch" type="search" autocomplete="off" aria-label="Search jobs" data-tp="jobSearchPh" placeholder="Type a job you've had, like cashier">
-      <ul id="jobSuggest" class="suggest" role="listbox"></ul>
+  <section id="tab-ask" class="tab">
+    <div class="ask-grid">
+      <div class="convo">
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="composer" id="composer"></div>
+        <p class="narrow" id="narrow" aria-live="polite"></p>
+      </div>
+      <aside class="plan" id="plan" aria-label="Your plan"></aside>
     </div>
-    <div id="jobChips" class="chips"></div>
-    <div id="pathResults"></div>
   </section>
 
-  <section id="tab-dir" class="tab" aria-labelledby="t-dir" hidden>
-    <h1 data-t="dirH">All programs</h1>
-    <div class="search">
-      <input id="dirSearch" type="search" autocomplete="off" aria-label="Search programs" data-tp="dirSearchPh" placeholder="Search: rent, childcare, nursing, bus…">
+  <section id="tab-paths" class="tab" hidden>
+    <div class="sky" id="sky"></div>
+    <div class="inner">
+      <h1 data-t="pathsH">Jobs within reach</h1>
+      <p class="muted" data-t="pathsP">Add jobs you've had. The map shows other jobs that use the same skills: the closer a job sits, the more of your skills it uses.</p>
+      <div class="search">
+        <input id="jobSearch" type="search" autocomplete="off" data-tp="jobSearchPh" placeholder="Add a job you've had, like cashier">
+        <ul id="jobSuggest" class="suggest" role="listbox"></ul>
+      </div>
+      <div id="jobChips" class="chips"></div>
+      <div id="pathResults"></div>
     </div>
-    <div id="dirResults" class="cards"></div>
   </section>
 
-  <section id="tab-about" class="tab" aria-labelledby="t-about" hidden>
-    <h1 data-t="aboutH">How this works</h1>
-    <div class="card prose" id="aboutBody"></div>
+  <section id="tab-dir" class="tab" hidden>
+    <div class="inner">
+      <h1 data-t="dirH">Every program</h1>
+      <div class="search"><input id="dirSearch" type="search" autocomplete="off" data-tp="dirSearchPh" placeholder="Search rent, child care, nursing, bus"></div>
+      <p class="muted small" id="dirCount"></p>
+      <div id="dirResults"></div>
+    </div>
+  </section>
+
+  <section id="tab-net" class="tab" hidden>
+    <div class="inner wide">
+      <h1 data-t="netH">The network at a glance</h1>
+      <p class="muted" data-t="netP">For Charlotte Works staff and partners: where people can get help today, where they can't, and which listings need checking.</p>
+      <div id="netBody"></div>
+    </div>
   </section>
 </main>
 
 <nav class="tabbar" role="tablist" aria-label="Sections">
-  <button role="tab" id="t-nav" aria-controls="tab-nav" aria-selected="true" data-tab="nav"><span class="ico" aria-hidden="true">💬</span><span data-t="tabNav">Navigator</span></button>
-  <button role="tab" id="t-paths" aria-controls="tab-paths" aria-selected="false" data-tab="paths"><span class="ico" aria-hidden="true">🧭</span><span data-t="tabPaths">Pathways</span></button>
-  <button role="tab" id="t-dir" aria-controls="tab-dir" aria-selected="false" data-tab="dir"><span class="ico" aria-hidden="true">🔎</span><span data-t="tabDir">Programs</span></button>
-  <button role="tab" id="t-about" aria-controls="tab-about" aria-selected="false" data-tab="about"><span class="ico" aria-hidden="true">ⓘ</span><span data-t="tabAbout">About</span></button>
+  <button role="tab" aria-selected="true" data-tab="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-t="tabAsk">Ask</span></button>
+  <button role="tab" aria-selected="false" data-tab="paths"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="2.2"/><circle cx="17" cy="7" r="2.2"/><circle cx="18" cy="17" r="1.6"/><path d="M7.6 15.6 15.4 8.4M8 17h8"/></svg><span data-t="tabPaths">Pathways</span></button>
+  <button role="tab" aria-selected="false" data-tab="dir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span data-t="tabDir">Programs</span></button>
+  <button role="tab" aria-selected="false" data-tab="net"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span data-t="tabNet">Network</span></button>
 </nav>
 
 <dialog id="urgentDlg" aria-labelledby="urgentH">
-  <h2 id="urgentH" data-t="urgentH">Get help right now</h2>
+  <h2 id="urgentH" data-t="urgentH">You don't have to wait</h2>
   <ul class="urgentlist">
-    <li><b>988</b> <span data-t="u988">Call or text: Suicide &amp; Crisis Lifeline, any time</span></li>
-    <li><b>911</b> <span data-t="u911">If you or someone else is in danger</span></li>
-    <li><b>211</b> <span data-t="u211">Call or text for local help with food, housing and bills</span></li>
+    <li><a href="tel:988">988</a><span data-t="u988">Call or text the Suicide &amp; Crisis Lifeline, any time</span></li>
+    <li><a href="tel:911">911</a><span data-t="u911">If you or someone else is in danger right now</span></li>
+    <li><a href="tel:211">211</a><span data-t="u211">Local help tonight with shelter, food and bills</span></li>
   </ul>
-  <form method="dialog"><button class="primary" data-t="close">Close</button></form>
+  <form method="dialog"><button class="btn" data-t="close">Back to the navigator</button></form>
 </dialog>
+
+<footer class="foot"><span data-t="foot">Built by Novexa Technologies. Open source:</span> <a href="https://github.com/nijilpersaud/navigator-kit">navigator-kit</a></footer>
 
 <script src="rules.js"></script>
 <script src="app.js"></script>
