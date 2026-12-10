@@ -1,4 +1,4 @@
-/* Charlotte Navigator demo, built on Navigator Kit.
+/* Charlotte Navigator, built on Navigator Kit.
    Every eligibility decision comes from rules.js. Nothing leaves the browser. */
 (function () {
   const TODAY = new Date().toISOString().slice(0, 10);
@@ -17,14 +17,14 @@
       pathsTitle: "Pathways", pathsLede: "Jobs that use the skills you already have, and the training that gets you there.",
       dirTitle: "Programs", netTitle: "Network", netLede: "For staff and partners: where people can get help today, where they can't, and what needs checking.",
       jobPh: "Add a job you've had", dirPh: "Rent, child care, nursing, bus",
-      credit: "Demo with made-up programs. Built by Novexa Technologies.", source: "Source code",
+      credit: "Real Charlotte-region programs, checked Dec 9, 2026. Call to confirm before you go. Built by Novexa Technologies.", source: "Source code",
       sayH: "In your own words", sayPh: "For example: I live in Charlotte with my two kids. I worked retail and want to get into healthcare, but I don't have a car.",
       privacy: "We never ask for your name, address or Social Security number. Your answers stay on this device.",
       cont: "Continue", instead: "Answer a few questions instead",
       understoodH: "What we understood", edit: "Start over",
       qNeeds: "What do you need help with?", qCounty: "Where do you live?", other: "Somewhere else",
       needs: { training: "A job or training", childcare: "Child care", transportation: "Getting around", housing: "Rent or housing", utilities: "Power or water bill", small_business: "Starting a business" },
-      hhLbl: "People", ageLbl: "Age", qAge: "Your age", qHH: "People in your home, counting you", qIncome: "Household income per year, before taxes",
+      hhLbl: "People", site: "Website", median: (w) => `$${w.toLocaleString("en-US")} median pay in the Charlotte area`, dataNote: "Skills: O*NET OnLine. Pay: BLS, Charlotte metro, 2025.", ageLbl: "Age", qAge: "Your age", qHH: "People in your home, counting you", qIncome: "Household income per year, before taxes",
       incomes: ["Under $15,000", "$15,000 to $25,000", "$25,000 to $40,000", "$40,000 to $60,000", "Over $60,000"], noSay: "I'd rather not say",
       qKids: "Do children live with you?", yes: "Yes", no: "No", qJobs: "Jobs you've had", noJobs: "None yet", next: "Next", skipQ: "Skip",
       still: (n, d) => `${n} of ${d} programs could still fit you`,
@@ -52,14 +52,14 @@
       pathsTitle: "Caminos", pathsLede: "Empleos que usan las habilidades que ya tiene, y la capacitación para llegar.",
       dirTitle: "Programas", netTitle: "Red", netLede: "Para personal y socios: dónde hay ayuda hoy, dónde no, y qué hay que verificar.",
       jobPh: "Agregue un trabajo que ha tenido", dirPh: "Renta, cuidado infantil, enfermería, autobús",
-      credit: "Demostración con programas ficticios. Hecho por Novexa Technologies.", source: "Código fuente",
+      credit: "Programas reales de la región de Charlotte, revisados el 9 de diciembre de 2026. Llame para confirmar. Hecho por Novexa Technologies.", source: "Código fuente",
       sayH: "Con sus propias palabras", sayPh: "Por ejemplo: Vivo en Charlotte con mis dos hijos. Trabajé en una tienda y quiero entrar al área de salud, pero no tengo carro.",
       privacy: "Nunca pedimos su nombre, dirección ni número de Seguro Social. Sus respuestas se quedan en este dispositivo.",
       cont: "Continuar", instead: "Mejor responder unas preguntas",
       understoodH: "Lo que entendimos", edit: "Empezar de nuevo",
       qNeeds: "¿Con qué necesita ayuda?", qCounty: "¿Dónde vive?", other: "En otro lugar",
       needs: { training: "Empleo o capacitación", childcare: "Cuidado infantil", transportation: "Transporte", housing: "Renta o vivienda", utilities: "Factura de luz o agua", small_business: "Empezar un negocio" },
-      hhLbl: "Personas", ageLbl: "Edad", qAge: "Su edad", qHH: "Personas en su hogar, contándose", qIncome: "Ingreso del hogar al año, antes de impuestos",
+      hhLbl: "Personas", site: "Sitio web", median: (w) => `$${w.toLocaleString("en-US")} de pago medio en el área de Charlotte`, dataNote: "Habilidades: O*NET OnLine. Pago: BLS, área de Charlotte, 2025.", ageLbl: "Edad", qAge: "Su edad", qHH: "Personas en su hogar, contándose", qIncome: "Ingreso del hogar al año, antes de impuestos",
       incomes: ["Menos de $15,000", "De $15,000 a $25,000", "De $25,000 a $40,000", "De $40,000 a $60,000", "Más de $60,000"], noSay: "Prefiero no decir",
       qKids: "¿Viven niños con usted?", yes: "Sí", no: "No", qJobs: "Trabajos que ha tenido", noJobs: "Ninguno aún", next: "Siguiente", skipQ: "Omitir",
       still: (n, d) => `${n} de ${d} programas todavía podrían servirle`,
@@ -105,6 +105,8 @@
     const has = (w) => new RegExp("(^|[^a-záéíóúñü])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + (w.length <= 4 ? "($|[^a-záéíóúñü])" : "")).test(s);
     const out = { needs: [], crisis: CRISIS.some(has) };
     for (const [need, words] of Object.entries(KW)) if (words.some(has)) out.needs.push(need);
+    const CITIES = { charlotte: "Mecklenburg", matthews: "Mecklenburg", huntersville: "Mecklenburg", cornelius: "Mecklenburg", mint_hill: "Mecklenburg", gastonia: "Gaston", belmont: "Gaston", "mount holly": "Gaston", monroe: "Union", waxhaw: "Union", "indian trail": "Union", concord: "Cabarrus", kannapolis: "Cabarrus", harrisburg: "Cabarrus" };
+    for (const [city, c] of Object.entries(CITIES)) if (has(city.replace("_", " "))) out.county = c;
     for (const c of DATA.counties) if (s.includes(c.toLowerCase())) out.county = c;
     if (/\bcharlotte\b/.test(s) && !out.county) out.county = "Mecklenburg";
     const age = s.match(/\b(1[6-9]|[2-8]\d)\s*(years? old|yrs|yo|años)\b/) || s.match(/\b(?:i'?m|i am|tengo)\s+(1[6-9]|[2-8]\d)\b/);
@@ -183,7 +185,8 @@
       ${rr.met ? `<p class="h">${t("whyH")}</p><div class="group">${rr.met}</div>` : ""}
       ${rr.confirm ? `<p class="h">${t("confirmH")}</p><div class="group">${rr.confirm}</div>` : ""}
       <p class="h">${t("nextH")}</p><div class="group"><div class="row"><span class="row-main">${esc(r.intake_steps)}</span></div></div>
-      <a class="filled" style="text-align:center" href="tel:${esc(r.contact_phone)}">${t("call")} ${esc(r.contact_phone)}</a>
+      ${r.contact_phone ? `<a class="filled" style="text-align:center" href="tel:${esc(r.contact_phone)}">${t("call")} ${esc(r.contact_phone)}</a>` : ""}
+      ${r.contact_url ? `<a class="plainbtn" style="display:block;text-align:center" href="${esc(r.contact_url)}" target="_blank" rel="noopener">${t("site")}</a>` : ""}
       <p class="foot-note">${esc(r.id)} · ${esc(t("checked")(r.last_verified))}</p>`;
     $("#sheet").showModal();
   }
@@ -323,7 +326,7 @@
     if (!pathJobs.length && (P.past_occupations || []).length) pathJobs.push(...P.past_occupations);
     sheetItems = [];
     const steps = planSteps();
-    let html = `<div class="steps-card"><h2>${t("planH")}</h2><p class="sub">${t("planSub")}</p>${steps.map((r, i) => `<div class="step"><span class="n">${i + 1}</span><div><b>${esc(r.name)}</b><span>${esc(r.intake_steps)}. <a href="tel:${esc(r.contact_phone)}">${esc(r.contact_phone)}</a></span></div></div>`).join("")}${steps.length < 3 ? `<div class="step"><span class="n">${steps.length + 1}</span><div><b>211</b><span>${esc(t("call211"))}</span></div></div>` : ""}
+    let html = `<div class="steps-card"><h2>${t("planH")}</h2><p class="sub">${t("planSub")}</p>${steps.map((r, i) => `<div class="step"><span class="n">${i + 1}</span><div><b>${esc(r.name)}</b><span>${esc(r.organization)}. ${esc(r.intake_steps)}.${r.contact_phone ? ` <a href="tel:${esc(r.contact_phone)}">${esc(r.contact_phone)}</a>` : ""}</span></div></div>`).join("")}${steps.length < 3 ? `<div class="step"><span class="n">${steps.length + 1}</span><div><b>211</b><span>${esc(t("call211"))}</span></div></div>` : ""}
       <div class="actions"><button id="pr">${t("print")}</button><button id="cp">${t("copy")}</button></div></div>`;
     if (pw) {
       html += `<h2 class="h big">${t("pathsH")}</h2><div class="group">${pw.pathways.map((p) => `<button class="row" data-path="${esc(p.occ.soc)}"><span class="row-main"><span class="row-title">${esc(p.occ.title)}</span><span class="row-sub">${t("match")(p.overlap)}${p.stepUp ? " · " + t("stepUp") : ""}</span></span>${CHEV}</button>`).join("")}</div>`;
@@ -337,7 +340,7 @@
     const res = document.createElement("div"); res.innerHTML = html; flow().appendChild(res);
     res.scrollIntoView({ behavior: "smooth", block: "start" });
     $("#pr").addEventListener("click", () => window.print());
-    $("#cp").addEventListener("click", (e) => { const txt = steps.map((r, i) => `${i + 1}. ${r.name}: ${r.intake_steps}. ${r.contact_phone}`).join("\n"); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { e.target.textContent = t("copied"); }).catch(() => {}); });
+    $("#cp").addEventListener("click", (e) => { const txt = steps.map((r, i) => `${i + 1}. ${r.name} (${r.organization}): ${r.intake_steps}. ${r.contact_phone || r.contact_url}`).join("\n"); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { e.target.textContent = t("copied"); }).catch(() => {}); });
     $("#again").addEventListener("click", () => { restart(); window.scrollTo(0, 0); });
     res.querySelectorAll("[data-path]").forEach((b) => b.addEventListener("click", () => { pathJobs.splice(0, pathJobs.length, ...P.past_occupations); showTab("paths"); setTimeout(() => openPath(b.dataset.path), 250); }));
   }
@@ -355,7 +358,7 @@
     if (!pathJobs.length) { lastPaths = null; $("#sky").innerHTML = sky(null) + `<div class="empty"><div><b>${t("mapEmptyH")}</b>${t("mapEmptyP")}</div></div>`; $("#pathList").innerHTML = ""; return; }
     lastPaths = NavRules.pathways(pathProfile(), DATA.occupations, DATA.directory, DATA.fpl, TODAY, 0);
     $("#sky").innerHTML = sky(lastPaths);
-    $("#pathList").innerHTML = `<div class="group" style="margin-top:12px">${lastPaths.pathways.slice(0, 8).map((p) => `<button class="row" data-soc="${esc(p.occ.soc)}"><span class="row-main"><span class="row-title">${esc(p.occ.title)}</span><span class="row-sub">${t("match")(p.overlap)} · ${t("wage")[p.occ.wage_band]}</span></span>${p.stepUp && p.programs.length ? `<span class="pill ok">${t("stepUp")}</span>` : ""}${CHEV}</button>`).join("")}</div>`;
+    $("#pathList").innerHTML = `<div class="group" style="margin-top:12px">${lastPaths.pathways.slice(0, 8).map((p) => `<button class="row" data-soc="${esc(p.occ.soc)}"><span class="row-main"><span class="row-title">${esc(p.occ.title)}</span><span class="row-sub">${t("match")(p.overlap)} · ${p.occ.median_wage ? "$" + Math.round(p.occ.median_wage / 1000) + "K" : t("wage")[p.occ.wage_band]}</span></span>${p.stepUp && p.programs.length ? `<span class="pill ok">${t("stepUp")}</span>` : ""}${CHEV}</button>`).join("")}</div>`;
     document.querySelectorAll("#sky .star, #pathList [data-soc]").forEach((g) => {
       const go = () => openPath(g.dataset.soc);
       g.addEventListener("click", go); g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
@@ -365,11 +368,11 @@
     if (!lastPaths) return;
     const p = lastPaths.pathways.find((x) => x.occ.soc === soc); if (!p) return;
     sheetItems = p.programs.map((x) => Object.assign({}, x, { profile: pathProfile() }));
-    $("#sheetBody").innerHTML = `<h2 id="sheetTitle">${esc(p.occ.title)}</h2><p class="org">${t("wage")[p.occ.wage_band]} · ${esc(p.occ.typical_entry)} · O*NET ${esc(p.occ.soc)}</p>
+    $("#sheetBody").innerHTML = `<h2 id="sheetTitle">${esc(p.occ.title)}</h2><p class="org">${p.occ.median_wage ? esc(t("median")(p.occ.median_wage)) : t("wage")[p.occ.wage_band]} · ${esc(p.occ.typical_entry)}</p>
       <div class="desc"><b>${t("match")(p.overlap)}</b><div class="meter"><i style="width:${Math.round(p.overlap * 100)}%"></i></div></div>
       <p class="h">${t("haveH")}</p><div class="group">${p.transferable.map((s) => `<div class="row"><span class="mark ok">✓</span><span class="row-main">${esc(s)}</span></div>`).join("") || `<div class="row">—</div>`}</div>
       <p class="h">${t("buildH")}</p><div class="group">${p.gaps.length ? p.gaps.map((s) => `<div class="row"><span class="mark q">+</span><span class="row-main">${esc(s)}</span></div>`).join("") : `<div class="row"><span class="row-main">${t("buildNone")}</span></div>`}</div>
-      <p class="h">${t("trainH")}</p>${p.programs.length ? `<div class="group">${sheetItems.map((x, i) => programRow(x, i)).join("")}</div>` : `<p class="foot-note">${t("noTrain")}</p>`}`;
+      <p class="h">${t("trainH")}</p>${p.programs.length ? `<div class="group">${sheetItems.map((x, i) => programRow(x, i)).join("")}</div>` : `<p class="foot-note">${t("noTrain")}</p>`}<p class="foot-note">${esc(t("dataNote"))}</p>`;
     $("#sheet").open ? null : $("#sheet").showModal();
   }
   // Your work sits on the left; every other job gets its own line, farther away the fewer skills carry over.
@@ -459,7 +462,7 @@
   }
 
   /* --------------------------------------------------------------- boot */
-  fetch("data.json?v=5").then((r) => r.json()).then((d) => {
+  fetch("data.json?v=6").then((r) => r.json()).then((d) => {
     DATA = d;
     typeahead($("#jobSearch"), $("#jobSuggest"), (o) => { if (!pathJobs.includes(o.soc)) pathJobs.push(o.soc); renderPaths(); });
     $("#dirSearch").addEventListener("input", renderDirectory);

@@ -151,3 +151,4 @@ dialog.sheet[open]{animation:up .32s cubic-bezier(.2,.9,.25,1)}
   .heat thead th{text-align:center;font-size:12px;padding:2px 0}
   .heat td{height:36px}
 }
+a[href^="tel:"]{white-space:nowrap}

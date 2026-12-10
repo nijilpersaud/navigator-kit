@@ -1,0 +1,17 @@
+# Annual median wage, Charlotte-Concord-Gastonia NC-SC metro area.
+# BLS Occupational Employment and Wage Statistics, as published on O*NET OnLine local wages (onetonline.org/link/localwages/<code>?zip=28202), read 2026-12-09.
+43-4051.00|44980
+41-2031.00|33580
+35-2014.00|37030
+53-7062.00|38850
+31-1131.00|39430
+29-2052.00|46220
+31-9092.00|46520
+15-1232.00|60220
+43-3031.00|50800
+53-3032.00|56120
+49-9071.00|51000
+47-2111.00|59080
+51-4121.00|56070
+43-6014.00|46800
+13-1071.00|78330

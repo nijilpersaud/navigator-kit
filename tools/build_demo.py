@@ -15,9 +15,10 @@ def rows(path):
 
 occ = rows("data/occupations_sample.csv")
 for o in occ:
+    o["median_wage"] = int(o["median_wage"]) if o.get("median_wage") else None
     o["skill_map"] = {p.rsplit(":", 1)[0].strip(): int(p.rsplit(":", 1)[1]) for p in o.pop("skills").split(";") if ":" in p}
 data = {
-    "region": "Charlotte region demo (Mecklenburg, Gaston, Union, Cabarrus)",
+    "region": "Charlotte region (Mecklenburg, Gaston, Union, Cabarrus)",
     "counties": ["Mecklenburg", "Gaston", "Union", "Cabarrus"],
     "directory": rows("data/charlotte-demo/directory.csv"),
     "occupations": occ,

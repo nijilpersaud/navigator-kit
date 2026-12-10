@@ -132,13 +132,13 @@ def test_pathways_from_customer_service():
 
 
 def test_pathways_respect_eligibility():
-    # Gaston resident aged 20: CDL needs 21+, so no C005 even if trucking ranks
+    # Gaston resident: Gaston College programs count, the Union-only South Piedmont scholarship does not
     profile = {"county": "Gaston", "age": 20, "household_size": 1, "annual_income": 18000,
                "past_occupations": ["53-7062.00"], "flags_complete": True}
     res = pathways.pathways(profile, OCC, CLT, FPL, TODAY, top=0)
     ids = {p["id"] for pw in res["pathways"] for p in pw["training_programs"]}
-    assert "C005" not in ids
-    assert "C007" in ids  # welding serves Gaston, 18+
+    assert "R011" not in ids  # Union County residents only
+    assert "R007" in ids  # Gaston College nurse aide serves Gaston
 
 
 def test_charlotte_directory_is_clean():

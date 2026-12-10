@@ -2,7 +2,7 @@
 
 **Turn any community resource directory into an AI navigator that can't make up a program.**
 
-**[Try the live demo →](https://nijilpersaud.github.io/navigator-kit/)** (Charlotte region, synthetic data, English and Spanish)
+**[Try the live demo →](https://nijilpersaud.github.io/navigator-kit/)** (Charlotte region, real programs, English and Spanish)
 
 Navigator Kit is an open-source plugin for Claude. It helps a resident or job seeker find the few programs that actually fit them, in a short plain-language conversation, in English or Spanish. And it shows a network's leaders where their community has no help to offer.
 
@@ -63,6 +63,12 @@ The sample directory describes three **fictional** counties (Riverbend, Oak Holl
 ## Live demo
 
 [`docs/`](docs/) is a static web app that runs the same rules in the browser ([`docs/rules.js`](docs/rules.js)). A test checks that the JavaScript and Python rules give identical results. Rebuild its data with `python3 tools/build_demo.py`. Nothing a visitor enters leaves their browser.
+
+The live demo uses real data:
+
+- **Programs:** 35 real programs across Mecklenburg, Gaston, Union and Cabarrus counties ([`data/charlotte-demo/directory.csv`](data/charlotte-demo/directory.csv)), checked against official and published sources on December 9, 2026. Income limits are encoded only where the program publishes one (for example 200% of poverty for NC child care subsidy, 150% for the energy Crisis Intervention Program, 130% for LIEAP). Programs change; call before you go.
+- **Skills:** O*NET OnLine importance scores, converted to a 1–5 scale with `level = round(1 + importance / 25)` ([`data/sources/onet_skill_importance.txt`](data/sources/onet_skill_importance.txt)).
+- **Pay:** BLS OEWS annual median wages for the Charlotte-Concord-Gastonia metro area ([`data/sources/charlotte_median_wages.txt`](data/sources/charlotte_median_wages.txt)). Rebuild with `python3 tools/build_occupations.py`.
 
 ## Use your own directory
 
