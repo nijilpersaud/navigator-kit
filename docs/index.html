@@ -3,93 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Charlotte Navigator · demo by Novexa</title>
-<meta name="description" content="A working demo: tell it what's going on, see the programs that fit and why, and the better jobs already within reach. Made-up programs.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2315110F%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23F47A20%27/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<meta name="theme-color" content="#F2F2F7">
+<title>Charlotte Navigator · demo</title>
+<meta name="description" content="Tell it what's going on, see the programs that fit and why, and the better jobs already within reach. Demo with made-up programs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232F6BFF%27/%3E%3Cpath d=%27M16 7l3 6.5 7 .8-5.2 4.8 1.4 7L16 22.6 9.8 26l1.4-7L6 14.3l7-.8z%27 fill=%27white%27/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">Skip to content</a>
-<header class="top">
-  <div class="brand">
-    <span class="dot" aria-hidden="true"></span>
-    <div>
-      <div class="title" data-t="appTitle">Charlotte Navigator</div>
-      <div class="sub" data-t="sub">Demo with made-up programs</div>
-    </div>
-  </div>
-  <div class="actions">
-    <button class="lang" id="langBtn" aria-label="Español / English">ES</button>
-    <button class="urgent" id="urgentBtn" data-t="urgent">Need help now?</button>
-  </div>
+<header class="bar">
+  <button class="txt" id="langBtn" aria-label="Español / English">Español</button>
+  <div class="bar-title" id="barTitle"></div>
+  <button class="txt red" id="urgentBtn" data-t="urgent">Get help now</button>
 </header>
 
 <main id="main">
   <section id="tab-ask" class="tab">
-    <div class="ask-grid">
-      <div class="convo">
-        <div class="chat" id="chat" aria-live="polite"></div>
-        <div class="composer" id="composer"></div>
-        <p class="narrow" id="narrow" aria-live="polite"></p>
-      </div>
-      <aside class="plan" id="plan" aria-label="Your plan"></aside>
+    <div class="page">
+      <h1 class="large" data-t="askTitle">Find help</h1>
+      <p class="lede" data-t="askLede">Tell us what's going on. We'll show the programs that fit and exactly why.</p>
+      <div id="flow"></div>
     </div>
   </section>
 
   <section id="tab-paths" class="tab" hidden>
-    <div class="sky" id="sky"></div>
-    <div class="inner">
-      <h1 data-t="pathsH">Jobs within reach</h1>
-      <p class="muted" data-t="pathsP">Add jobs you've had. The map shows other jobs that use the same skills: the closer a job sits, the more of your skills it uses.</p>
-      <div class="search">
-        <input id="jobSearch" type="search" autocomplete="off" data-tp="jobSearchPh" placeholder="Add a job you've had, like cashier">
-        <ul id="jobSuggest" class="suggest" role="listbox"></ul>
-      </div>
-      <div id="jobChips" class="chips"></div>
-      <div id="pathResults"></div>
+    <div class="page">
+      <h1 class="large" data-t="pathsTitle">Pathways</h1>
+      <p class="lede" data-t="pathsLede">Jobs that use the skills you already have, and the training that gets you there.</p>
+      <label class="searchbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="jobSearch" type="search" autocomplete="off" data-tp="jobPh" placeholder="Add a job you've had"></label>
+      <ul class="group suggest" id="jobSuggest" role="listbox"></ul>
+      <div id="jobPills" class="pills"></div>
+      <div class="mapcard" id="sky"></div>
+      <div id="pathList"></div>
     </div>
   </section>
 
   <section id="tab-dir" class="tab" hidden>
-    <div class="inner">
-      <h1 data-t="dirH">Every program</h1>
-      <div class="search"><input id="dirSearch" type="search" autocomplete="off" data-tp="dirSearchPh" placeholder="Search rent, child care, nursing, bus"></div>
-      <p class="muted small" id="dirCount"></p>
-      <div id="dirResults"></div>
+    <div class="page">
+      <h1 class="large" data-t="dirTitle">Programs</h1>
+      <label class="searchbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="dirSearch" type="search" autocomplete="off" data-tp="dirPh" placeholder="Rent, child care, nursing, bus"></label>
+      <div id="dirList"></div>
     </div>
   </section>
 
   <section id="tab-net" class="tab" hidden>
-    <div class="inner wide">
-      <h1 data-t="netH">The network at a glance</h1>
-      <p class="muted" data-t="netP">For Charlotte Works staff and partners: where people can get help today, where they can't, and which listings need checking.</p>
+    <div class="page wide">
+      <h1 class="large" data-t="netTitle">Network</h1>
+      <p class="lede" data-t="netLede">For staff and partners: where people can get help today, where they can't, and what needs checking.</p>
       <div id="netBody"></div>
     </div>
   </section>
+  <p class="credit"><span data-t="credit">Demo with made-up programs. Built by Novexa Technologies.</span> <a href="https://github.com/nijilpersaud/navigator-kit" data-t="source">Source code</a></p>
 </main>
 
 <nav class="tabbar" role="tablist" aria-label="Sections">
-  <button role="tab" aria-selected="true" data-tab="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-t="tabAsk">Ask</span></button>
-  <button role="tab" aria-selected="false" data-tab="paths"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="2.2"/><circle cx="17" cy="7" r="2.2"/><circle cx="18" cy="17" r="1.6"/><path d="M7.6 15.6 15.4 8.4M8 17h8"/></svg><span data-t="tabPaths">Pathways</span></button>
-  <button role="tab" aria-selected="false" data-tab="dir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span data-t="tabDir">Programs</span></button>
-  <button role="tab" aria-selected="false" data-tab="net"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span data-t="tabNet">Network</span></button>
+  <button role="tab" aria-selected="true" data-tab="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c4.97 0 9 3.36 9 7.5s-4.03 7.5-9 7.5c-1 0-1.96-.13-2.86-.38L4.5 20l1.2-3.6C4.03 15.06 3 13.12 3 11c0-4.14 4.03-7.5 9-7.5z"/></svg><span data-t="tabAsk">Find help</span></button>
+  <button role="tab" aria-selected="false" data-tab="paths"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.3l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg><span data-t="tabPaths">Pathways</span></button>
+  <button role="tab" aria-selected="false" data-tab="dir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="3.5"/><path d="M7.5 9h9M7.5 12.5h9M7.5 16h5"/></svg><span data-t="tabDir">Programs</span></button>
+  <button role="tab" aria-selected="false" data-tab="net"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="12" width="4" height="8" rx="1.5"/><rect x="10" y="7" width="4" height="13" rx="1.5"/><rect x="16.5" y="3.5" width="4" height="16.5" rx="1.5"/></svg><span data-t="tabNet">Network</span></button>
 </nav>
 
-<dialog id="urgentDlg" aria-labelledby="urgentH">
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"><div class="grabber" aria-hidden="true"></div><button class="txt sheet-close" id="sheetClose" data-t="done">Done</button><div id="sheetBody"></div></dialog>
+
+<dialog class="sheet" id="urgentDlg" aria-labelledby="urgentH">
+  <div class="grabber" aria-hidden="true"></div>
   <h2 id="urgentH" data-t="urgentH">You don't have to wait</h2>
-  <ul class="urgentlist">
-    <li><a href="tel:988">988</a><span data-t="u988">Call or text the Suicide &amp; Crisis Lifeline, any time</span></li>
-    <li><a href="tel:911">911</a><span data-t="u911">If you or someone else is in danger right now</span></li>
-    <li><a href="tel:211">211</a><span data-t="u211">Local help tonight with shelter, food and bills</span></li>
-  </ul>
-  <form method="dialog"><button class="btn" data-t="close">Back to the navigator</button></form>
+  <div class="group">
+    <a class="row" href="tel:988"><span class="num">988</span><span class="row-main" data-t="u988">Call or text the Suicide &amp; Crisis Lifeline, any time</span></a>
+    <a class="row" href="tel:911"><span class="num">911</span><span class="row-main" data-t="u911">If you or someone else is in danger right now</span></a>
+    <a class="row" href="tel:211"><span class="num">211</span><span class="row-main" data-t="u211">Help tonight with shelter, food and bills</span></a>
+  </div>
+  <form method="dialog"><button class="filled" data-t="back">Back</button></form>
 </dialog>
 
-<footer class="foot"><span data-t="foot">Built by Novexa Technologies. Open source:</span> <a href="https://github.com/nijilpersaud/navigator-kit">navigator-kit</a></footer>
-
-<script src="rules.js?v=2"></script>
-<script src="app.js?v=3"></script>
+<script src="rules.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
